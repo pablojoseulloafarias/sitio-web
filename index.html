@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo José Ulloa Farías · Abogado Laboral</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%234a1824%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e7d3ad%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M48.65%2071.51%20L48.96%2069.05%20L51.04%2069.05%20L51.35%2071.51%20L53.90%2072.34%20L53.90%2072.34%20L55.60%2070.53%20L57.27%2071.75%20L56.08%2073.92%20L57.66%2076.10%20L57.66%2076.10%20L60.10%2075.63%20L60.74%2077.60%20L58.49%2078.65%20L58.49%2081.35%20L58.49%2081.35%20L60.74%2082.40%20L60.10%2084.37%20L57.66%2083.90%20L56.08%2086.08%20L56.08%2086.08%20L57.27%2088.25%20L55.60%2089.47%20L53.90%2087.66%20L51.35%2088.49%20L51.35%2088.49%20L51.04%2090.95%20L48.96%2090.95%20L48.65%2088.49%20L46.10%2087.66%20L46.10%2087.66%20L44.40%2089.47%20L42.73%2088.25%20L43.92%2086.08%20L42.34%2083.90%20L42.34%2083.90%20L39.90%2084.37%20L39.26%2082.40%20L41.51%2081.35%20L41.51%2078.65%20L41.51%2078.65%20L39.26%2077.60%20L39.90%2075.63%20L42.34%2076.10%20L43.92%2073.92%20L43.92%2073.92%20L42.73%2071.75%20L44.40%2070.53%20L46.10%2072.34%20L48.65%2071.51Z%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2280%22%20r%3D%223.2%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M50%2069V16%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M16%2027H84%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M22%2027V44M78%2027V44%22%20stroke-width%3D%22.9%22/%3E%3Cpath%20d%3D%22M12%2044Q22%2053%2032%2044M68%2044Q78%2053%2088%2044%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M12%2044H32M68%2044H88%22%20stroke-width%3D%22.9%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2213%22%20r%3D%222.4%22%20fill%3D%22%23e7d3ad%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: firme, cercano, del lado de quien trabaja; serio sin ser frío.
+   IDEA: el escrito bien presentado: papel marfil, tinta oscura, sello de lacre color vino.
+   PICTURE: retrato profesional de Pablo; balanza sobre el puerto del Biobío al anochecer como respaldo.
+   COLOUR and TYPE: blanco y piedra cálida, vino profundo dominante, tinta azul pizarra de apoyo, filete dorado mínimo; Cormorant Garamond para titulares, Source Serif 4 para leer, Manrope para la interfaz.
+   LAYOUT: portada vino a todo el ancho, luego franjas blancas y piedra con filetes finos, cierre en tinta. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121316);--paper:light-dark(#f3f0eb,#1b1c20);--ink:light-dark(#1b1d24,#efece6);--soft:light-dark(#5c5a57,#b5b1aa);
+--red:light-dark(#5a1e2c,#7a2a3c);--redink:#fbf8f3;--deep:light-dark(#3d1420,#3a1019);--steel:light-dark(#2c3a4a,#9fb4c7);--gold:light-dark(#a8844f,#c9a873);--line:light-dark(#e2ddd5,#2f3036);--card:light-dark(#fff,#1c1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.nav,.btn,.tag,label,.k{font-family:Manrope,system-ui,sans-serif}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:700}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;border:1px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.sample{font:13px/1.4 Manrope,sans-serif;color:var(--soft);margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--redink);border-bottom:1px solid var(--gold)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+.brand{color:inherit;text-decoration:none;margin-inline-end:auto}
+.brand{display:flex;align-items:center;gap:14px}.brand .mark{width:40px;height:40px;flex:none}.brand .wm{display:block;font:500 20px/1.1 "Cormorant Garamond",serif;letter-spacing:.14em;padding-inline-start:14px;border-inline-start:1px solid rgba(201,168,115,.55)}
+.brand small{display:block;font:500 9.5px/1 Manrope,sans-serif;letter-spacing:.34em;color:#c9a873;margin-top:8px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 4px}.nav a{color:inherit;text-decoration:none;font-weight:500;font-size:14px;padding:10px 10px;border-radius:4px}
+.nav a:hover{background:rgba(255,255,255,.08)}
+@media(max-width:900px){.top{position:static}}
+@media(max-width:480px){.brand .wm{font-size:15px;letter-spacing:.08em}.brand small{font-size:8.5px;letter-spacing:.2em}.brand .mark{width:34px;height:34px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio" aria-label="Pablo José Ulloa Farías, abogado, derecho del trabajo"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><g fill="none" stroke="#e7d3ad" stroke-linecap="round" stroke-linejoin="round"><path d="M48.65 71.51 L48.96 69.05 L51.04 69.05 L51.35 71.51 L53.90 72.34 L53.90 72.34 L55.60 70.53 L57.27 71.75 L56.08 73.92 L57.66 76.10 L57.66 76.10 L60.10 75.63 L60.74 77.60 L58.49 78.65 L58.49 81.35 L58.49 81.35 L60.74 82.40 L60.10 84.37 L57.66 83.90 L56.08 86.08 L56.08 86.08 L57.27 88.25 L55.60 89.47 L53.90 87.66 L51.35 88.49 L51.35 88.49 L51.04 90.95 L48.96 90.95 L48.65 88.49 L46.10 87.66 L46.10 87.66 L44.40 89.47 L42.73 88.25 L43.92 86.08 L42.34 83.90 L42.34 83.90 L39.90 84.37 L39.26 82.40 L41.51 81.35 L41.51 78.65 L41.51 78.65 L39.26 77.60 L39.90 75.63 L42.34 76.10 L43.92 73.92 L43.92 73.92 L42.73 71.75 L44.40 70.53 L46.10 72.34 L48.65 71.51Z" stroke-width="1.6"/><circle cx="50" cy="80" r="3.2" stroke-width="1.6"/><path d="M50 69V16" stroke-width="1.6"/><path d="M16 27H84" stroke-width="1.6"/><path d="M22 27V44M78 27V44" stroke-width=".9"/><path d="M12 44Q22 53 32 44M68 44Q78 53 88 44" stroke-width="1.6"/><path d="M12 44H32M68 44H88" stroke-width=".9"/></g><circle cx="50" cy="13" r="2.4" fill="#e7d3ad"/></svg><span class="wm">PABLO JOSÉ ULLOA FARÍAS<small>ABOGADO · DERECHO DEL TRABAJO</small></span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#ayuda">Cómo ayudo</a><a href="#causas">Precedentes</a><a href="#terreno">En terreno</a><a href="#publicaciones">Publicaciones</a><a href="#plazos">Plazos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:var(--redink)}
+.hero{background:linear-gradient(115deg,var(--red) 0%,var(--deep) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.6vw,82px);line-height:1;font-weight:600;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+.hero p{font-size:19px;max-width:34ch;margin:0 0 28px;opacity:.95}
+.hero .btn.solid{background:var(--redink);color:var(--deep);border-color:var(--redink)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.art{aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end;margin:0;position:relative}
+.art img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px;filter:saturate(.92) contrast(1.03);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.art::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid #c9a873;border-radius:2px;pointer-events:none}
+.facts{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:34px;padding-top:22px;border-top:1px solid rgba(201,168,115,.55);font:500 14px/1.3 Manrope,sans-serif;opacity:.92}
+.facts span{padding-inline-end:26px;margin-inline-end:26px;border-inline-end:1px solid rgba(201,168,115,.4)}.facts span:last-child{border:0;margin:0}
+.facts b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif;color:#e7d3ad}
+@media(max-width:600px){.facts span{padding-inline-end:16px;margin-inline-end:16px}.facts b{font-size:28px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:2;max-width:440px;justify-self:center;margin:14px 14px 0 0}}
+</style>
+<section class="hero band" id="inicio"><div class="wrap">
+  <div>
+    <h1>Si trabajas, tienes derechos. Hagámoslos valer.</h1>
+    <p>Asesoría y defensa laboral para trabajadoras, trabajadores y sindicatos. Despidos, tutela de derechos, negociación colectiva y causas de interés público.</p>
+    <div class="row"><a class="btn solid" href="#contacto">Cuéntame tu caso</a><a class="btn" href="#causas">Ver causas</a></div>
+    <div class="facts"><span><b>+10 años</b>de experiencia</span><span><b>+600</b>causas laborales</span><span><b>+20</b>negociaciones colectivas</span></div>
+  </div>
+  <figure class="art photo"><img src="img/retrato.jpg" alt="Pablo José Ulloa Farías, abogado laboral" width="800" height="800" fetchpriority="high"></figure>
+</div></section>
+
+<style>
+.help{background:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:2px;padding:24px 24px 20px;display:flex;flex-direction:column}
+.svc svg{width:44px;height:44px;margin-bottom:12px}
+.svc ul{margin:8px 0 0;padding-inline-start:20px;color:var(--soft)}.svc li{margin:3px 0}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+.who button{font:600 15px Manrope,sans-serif;min-height:46px;padding:0 20px;border-radius:2px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="help band" id="ayuda"><div class="wrap">
+  <h2>Cómo te puedo ayudar</h2>
+  <p class="lead">Elige tu situación. Primera orientación para entender qué plazos corren y qué caminos tienes.</p>
+  <div class="who" role="group" aria-label="Tipo de consulta"><button aria-pressed="true" data-w="p">Soy trabajador o trabajadora</button><button aria-pressed="false" data-w="s">Represento a un sindicato</button></div>
+  <div class="grid3" id="svcs"></div>
+</div></section>
+
+<style>
+.causes{background:var(--paper)}
+.ctools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{font:500 14px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--redink)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.case .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px/1.3 Manrope,sans-serif;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st-curso{background:light-dark(#f4e6e9,#3a1820);color:light-dark(#5a1e2c,#e9b7c2)}
+.st-ganada{background:light-dark(#e6ebf0,#1e2a36);color:light-dark(#2c3a4a,#bcd0e2)}
+.st-apel{background:light-dark(#f3ecdf,#33291b);color:light-dark(#6e5428,#e2c99b)}
+.steps{display:flex;gap:4px;margin:6px 0 2px}.steps i{flex:1;height:3px;border-radius:0;background:var(--line)}.steps i.on{background:var(--gold)}
+.case p{margin:0;color:var(--soft);font-size:16px}
+</style>
+<section class="causes band" id="causas"><div class="wrap">
+  <h2>Precedentes y causas de interés público</h2>
+  <p class="lead">Fallos obtenidos en causas que patrociné y que hoy se citan como referencia: tutela de derechos, libertad sindical, fueros, despidos y derechos de trabajadores del sector público.</p>
+  <div class="ctools" role="group" aria-label="Filtrar causas" id="cf"></div>
+  <div class="cgrid" id="cases"></div>
+</div></section>
+
+<style>
+.pres{background:var(--bg)}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(2,clamp(200px,24vw,290px));gap:44px 20px}
+.gal figure{display:flex;flex-direction:column}.gal figure img{flex:1;min-height:0}
+.gal figure{margin:0}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.gal .g1{grid-row:span 2}.gal .g1 img{object-position:50% 70%}
+.gal figcaption{margin-top:10px;border-top:1px solid var(--gold);padding-top:8px}
+@media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:none;gap:28px}.gal .g1{grid-row:auto}.gal img{flex:none;aspect-ratio:4/3}}
+</style>
+<section class="pres band" id="terreno"><div class="wrap">
+  <h2>En terreno</h2>
+  <p class="lead">El derecho laboral se ejerce cerca de la gente: en capacitaciones, en los medios y junto a quienes trabajan.</p>
+  <div class="gal">
+    <figure class="g1"><img src="img/llacolen.jpg" alt="Pablo Ulloa junto a directivos tras una capacitación sobre Ley Karin en Llacolén Campos Deportivos" loading="lazy"><figcaption>Capacitación en Ley Karin a directivos · Llacolén Campos Deportivos</figcaption></figure>
+    <figure class="g2"><img src="img/radio.jpg" alt="Pablo Ulloa en entrevista en Patagual Radio Digital" loading="lazy"><figcaption>Entrevista en Patagual Radio Digital</figcaption></figure>
+    <figure class="g3"><img src="img/encuentro.jpg" alt="Pablo Ulloa con trabajadores y directivos del Hospital de Curanilahue tras una capacitación" loading="lazy"><figcaption>Capacitación a trabajadores y directivos · Hospital de Curanilahue</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.posts{background:var(--paper)}
+.posts .chip{background:var(--bg)}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.pbar input{flex:1 1 260px;font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink)}
+.plist{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.feat{background:#2c3a4a;color:#f6f3ee;border-radius:2px;border-bottom:3px solid var(--gold);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;min-height:320px}
+.feat h3{font-size:clamp(24px,2.8vw,32px);line-height:1.1}.feat .k{opacity:.85}
+.feat p{opacity:.95}
+.mini{border-top:1px solid var(--line);padding:16px 0}.mini:first-child{border-top:0;padding-top:0}
+.k{font-size:13px;font-weight:600;color:var(--soft)}.feat .k{color:#fff}
+.post details{margin-top:6px}.post summary{cursor:pointer;font:600 14px Manrope,sans-serif;color:var(--red);min-height:32px}
+.feat summary{color:#e7d3ad}
+.post .body{margin-top:8px}
+.empty{color:var(--soft);padding:20px 0}
+@media(max-width:820px){.plist{grid-template-columns:1fr}}
+</style>
+<section class="posts band" id="publicaciones"><div class="wrap">
+  <h2>Publicaciones y noticias</h2>
+  <p class="lead">Cambios legales, fallos relevantes y explicaciones claras para que sepas qué hacer.</p>
+  <div class="pbar"><input id="q" type="search" placeholder="Buscar: despido, Ley Karin, sindicato…" aria-label="Buscar publicaciones"><div class="ctools" id="pf" role="group" aria-label="Filtrar por tema" style="margin:0"></div></div>
+  <div class="plist"><div id="pfeat"></div><div id="pmore"></div></div>
+</div></section>
+
+<style>
+.deadlines{background:#1b1d24;color:#efece6}
+.deadlines .lead{color:#b5b1aa}
+.dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #c9a873}
+.dl div{padding:22px 20px 8px 0;border-right:1px solid #343743;margin-right:20px}.dl div:last-child{border:0}
+.dl b{display:block;font:600 clamp(40px,4.4vw,56px)/1 "Cormorant Garamond",serif;color:#e7d3ad;white-space:nowrap}
+.dl span{display:block;font:600 15px/1.3 Manrope,sans-serif;margin:8px 0 6px}
+.dl p{margin:0;color:#b5b1aa;font-size:15px}
+.note{margin-top:26px;font-size:15px;color:#b5b1aa;max-width:70ch}
+@media(max-width:900px){.dl{grid-template-columns:1fr 1fr}.dl div{border:0}}@media(max-width:480px){.dl{grid-template-columns:1fr}}
+</style>
+<section class="deadlines band" id="plazos"><div class="wrap">
+  <h2>Los plazos corren desde el día del despido</h2>
+  <p class="lead">Lo más común es llegar tarde. Estos son los plazos generales del Código del Trabajo; cada caso puede tener matices.</p>
+  <div class="dl">
+    <div><b>60 días</b><span>Demandar un despido injustificado</span><p>Hábiles, desde la separación (art. 168). Reclamar ante la Inspección suspende el plazo.</p></div>
+    <div><b>90 días</b><span>Tope con la suspensión</span><p>Aunque hayas reclamado en la Inspección, no puedes demandar pasados 90 días hábiles.</p></div>
+    <div><b>60 días</b><span>Tutela de derechos fundamentales</span><p>Desde la vulneración o el despido (art. 486), con la misma regla de suspensión.</p></div>
+    <div><b>6 meses</b><span>Cobrar prestaciones adeudadas</span><p>Desde el término del contrato, para derechos que nacen de él (art. 510).</p></div>
+  </div>
+  <p class="note">Información general, no reemplaza una asesoría sobre tu caso concreto. Si te despidieron, guarda la carta de aviso, tus liquidaciones y tu contrato, y consulta cuanto antes.</p>
+</div></section>
+
+<style>
+.about{background:var(--paper)}
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:start}
+.portrait{margin:0;position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% 30%;display:block;border-radius:0;outline:1px solid var(--gold);outline-offset:10px}
+.portrait figcaption,.gal figcaption{font:500 13px/1.4 Manrope,sans-serif;color:var(--soft);margin-top:18px}
+.cv{list-style:none;padding:0;margin:20px 0 0}.cv li{padding:12px 0;border-top:1px solid var(--line)}.cv b{font-family:Manrope,sans-serif;font-weight:700}
+@media(max-width:760px){.ab{grid-template-columns:1fr}.portrait{max-width:380px}}
+</style>
+<section class="about band" id="sobre"><div class="wrap ab">
+  <figure class="portrait"><img src="img/lota.jpg" alt="Pablo Ulloa exponiendo ante el Concejo Municipal de Lota" loading="lazy"><figcaption>Exposición ante el Concejo Municipal de Lota</figcaption></figure>
+  <div>
+    <h2>Pablo José Ulloa Farías</h2>
+    <p>Abogado dedicado al derecho del trabajo, con base en Concepción. Litigo en juzgados del trabajo y de letras de la región, y acompaño a sindicatos en negociaciones colectivas. Creo que el derecho laboral se defiende mejor cuando quien trabaja entiende sus derechos; por eso publico aquí, en lenguaje claro, lo que pasa en tribunales.</p>
+    <ul class="cv">
+      <li><b>Magíster en Ciencias Jurídicas</b> · doble titulación Universidad Andrés Bello y Universidad de Castilla-La Mancha (en proceso de titulación)</li>
+      <li><b>Más de 10 años de experiencia</b> en derecho del trabajo</li>
+      <li><b>Negociación colectiva</b> · participación en más de 20 procesos</li>
+      <li><b>Litigación laboral</b> · más de 600 causas: despidos, tutela de derechos fundamentales, cobro de prestaciones</li>
+      <li><b>Compliance laboral</b> · diplomados y asesoría a instituciones públicas y privadas</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--red);color:var(--redink)}
+.cc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px)}
+.contact .lead{color:var(--redink);opacity:.9}
+form{background:var(--card);color:var(--ink);border-radius:2px;border-top:3px solid var(--gold);padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-size:15px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:16px/1.4 Manrope,sans-serif;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.out{display:none;background:var(--paper);border-radius:2px;padding:14px;font-size:15px}.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;margin:8px 0}
+.wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;background:#fbf8f3;color:#3d1420;font:700 15px Manrope,sans-serif;text-decoration:none;border:1px solid #c9a873}.wa svg{width:22px;height:22px;color:#1f8f4e}.wa:hover{background:#fff}
+.mail{font:600 26px "Cormorant Garamond",serif;color:#e7d3ad;overflow-wrap:anywhere}
+@media(max-width:820px){.cc{grid-template-columns:1fr}}
+</style>
+<section class="contact band" id="contacto"><div class="wrap cc">
+  <div>
+    <h2>Cuéntame tu caso</h2>
+    <p class="lead">Escríbeme con lo esencial: qué pasó, cuándo y con qué empresa o servicio. Respondo personalmente y con reserva.</p>
+    <p>Teléfono<br><a class="mail" href="tel:+56978538983">+56 9 7853 8983</a></p>
+    <p><a class="wa" href="https://wa.me/56978538983?text=Hola%20Pablo%2C%20quisiera%20consultarte%20por%20un%20caso%20laboral." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>Escríbeme por WhatsApp</a></p>
+    <p>Correo<br><a class="mail" href="mailto:pablo.ulloa@hotmail.es">pablo.ulloa@hotmail.es</a></p>
+    <p>Concepción, Región del Biobío · atención en todo Chile</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Nombre<input id="fn" autocomplete="name" required></label>
+    <label>¿Quién consulta?<select id="ft"><option>Trabajador o trabajadora</option><option>Sindicato</option><option>Otro</option></select></label>
+    <label>Fecha del despido o del problema<input id="fd" type="date"></label>
+    <label>¿Qué pasó?<textarea id="fm" required placeholder="Ej.: me despidieron por necesidades de la empresa después de 4 años y no me pagaron el finiquito."></textarea></label>
+    <button class="btn solid" type="submit">Preparar mensaje</button>
+    <div class="out" id="out" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<style>
+footer{background:#121316;color:#b5b1aa;font:13px/1.5 Manrope,sans-serif;border-top:1px solid #a8844f}
+footer .fb{display:inline-flex;align-items:center;gap:12px}footer .fb .mark{width:44px;height:44px;flex:none}footer .fb{gap:16px!important}footer .fwm{display:block;font:500 18px/1.1 "Cormorant Garamond",serif;letter-spacing:.14em;color:#efece6;margin-bottom:6px}
+footer .wrap{align-items:center;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:26px max(5vw,16px)}
+</style>
+<footer><div class="wrap"><span class="fb"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><g fill="none" stroke="#c9a873" stroke-linecap="round" stroke-linejoin="round"><path d="M48.65 71.51 L48.96 69.05 L51.04 69.05 L51.35 71.51 L53.90 72.34 L53.90 72.34 L55.60 70.53 L57.27 71.75 L56.08 73.92 L57.66 76.10 L57.66 76.10 L60.10 75.63 L60.74 77.60 L58.49 78.65 L58.49 81.35 L58.49 81.35 L60.74 82.40 L60.10 84.37 L57.66 83.90 L56.08 86.08 L56.08 86.08 L57.27 88.25 L55.60 89.47 L53.90 87.66 L51.35 88.49 L51.35 88.49 L51.04 90.95 L48.96 90.95 L48.65 88.49 L46.10 87.66 L46.10 87.66 L44.40 89.47 L42.73 88.25 L43.92 86.08 L42.34 83.90 L42.34 83.90 L39.90 84.37 L39.26 82.40 L41.51 81.35 L41.51 78.65 L41.51 78.65 L39.26 77.60 L39.90 75.63 L42.34 76.10 L43.92 73.92 L43.92 73.92 L42.73 71.75 L44.40 70.53 L46.10 72.34 L48.65 71.51Z" stroke-width="1.6"/><circle cx="50" cy="80" r="3.2" stroke-width="1.6"/><path d="M50 69V16" stroke-width="1.6"/><path d="M16 27H84" stroke-width="1.6"/><path d="M22 27V44M78 27V44" stroke-width=".9"/><path d="M12 44Q22 53 32 44M68 44Q78 53 88 44" stroke-width="1.6"/><path d="M12 44H32M68 44H88" stroke-width=".9"/></g><circle cx="50" cy="13" r="2.4" fill="#c9a873"/></svg><span><span class="fwm">PABLO JOSÉ ULLOA FARÍAS</span>© 2026 · Abogado · Derecho del Trabajo · Concepción
+© 2026 Pablo José Ulloa Farías · Abogado laboral</span></span><span>La información de este sitio es general y no constituye asesoría para un caso particular.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={doc:'<path d="M10 4h18l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22h16M16 29h16M16 15h8" stroke="#a8844f" stroke-width="3"/>',
+shield:'<path d="M22 4 38 10v12c0 10-7 16-16 19C13 38 6 32 6 22V10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m15 22 5 5 10-11" fill="none" stroke="#a8844f" stroke-width="3.5"/>',
+coin:'<circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 12v20M27 16h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-7" fill="none" stroke="#a8844f" stroke-width="3"/>',
+group:'<circle cx="14" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 36c0-7 4-11 10-11s10 4 10 11M20 36c0-7 4-11 10-11s10 4 10 11" fill="none" stroke="#a8844f" stroke-width="3"/>',
+table:'<rect x="6" y="8" width="32" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 18h32M22 18v18" stroke="#a8844f" stroke-width="3"/>',
+law:'<path d="M22 6v32M10 38h24M8 12h28" stroke="currentColor" stroke-width="3"/><path d="M8 12 3 24h10zM36 12l-5 12h10z" fill="none" stroke="#a8844f" stroke-width="3"/>'};
+const svcs={p:[
+ {i:'doc',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar']},
+ {i:'shield',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar']},
+ {i:'coin',t:'Cobro de prestaciones',d:'Remuneraciones, horas extra, feriado o cotizaciones que no te pagaron.',l:['Horas extraordinarias','Feriado proporcional','Cotizaciones previsionales']}],
+s:[
+ {i:'group',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
+ {i:'law',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
+ {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}]};
+const sv=document.getElementById('svcs');
+const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(b.dataset.w)}));
+drawS('p');
+
+// Causas: precedentes del CV. Agrega objetos aquí. n: 1 Corte Suprema · 2 Corte de Apelaciones · 3 primera instancia
+const causas=[{"t": "Unificación de acciones en la demanda de tutela laboral", "c": "Tutela y libertad sindical", "n": 1, "tr": "Corte Suprema", "r": "Recurso de queja Rol 4709-2017 · fallo de 17 de mayo de 2017", "d": "La Corte Suprema acogió el recurso de queja contra la Corte de Apelaciones de Concepción y permitió unificar acciones en el procedimiento de tutela por vulneración de derechos fundamentales. Es un precedente citado en todo el país."}, {"t": "Igualdad de trato para trabajadores del sector público ante la Dirección del Trabajo", "c": "Sector público", "n": 1, "tr": "Corte Suprema", "r": "Rol 16.447-2018, que confirma Rol 4.996-2018 de la Corte de Apelaciones de Concepción", "d": "En un recurso de protección de la Asociación de Asistentes de la Educación del Biobío, se reconoció la competencia de la Dirección del Trabajo para conocer su reclamación, contra el criterio que hasta entonces sostenían la Dirección y la Contraloría."}, {"t": "Competencia de la Inspección del Trabajo en reclamos del artículo 12 en el sector público", "c": "Sector público", "n": 1, "tr": "Corte Suprema", "r": "Rol 76.523-2020", "d": "Se estableció que la Inspección Comunal del Trabajo de Coronel es el órgano llamado a resolver una controversia por infracción al artículo 12 del Código del Trabajo de una funcionaria del DAEM de Coronel. Se usa para resolver conflictos de competencia en todo el país."}, {"t": "Unidad de la relación laboral frente a empresas satélite", "c": "Despido", "n": 2, "tr": "Corte de Apelaciones de Concepción", "r": "Recurso de nulidad Rol Laboral-Cobranza 545-2019", "d": "Se reconoció la continuidad laboral de una trabajadora aunque fuera contratada sucesivamente por empresas externas que buscaban cortarla, transformando su contrato a plazo en indefinido."}, {"t": "El desafuero se tramita en procedimiento de aplicación general, no monitorio", "c": "Fueros", "n": 2, "tr": "Corte de Apelaciones de Concepción", "r": "Recurso de nulidad Rol Laboral-Cobranza 512-2019", "d": "Se acogió el recurso de nulidad y se anuló todo lo obrado, porque el desafuero debe seguir el procedimiento de aplicación general."}, {"t": "Indemnización por años de servicio sin el tope de 11 años", "c": "Despido", "n": 2, "tr": "Corte de Apelaciones de Concepción", "r": "Recurso de nulidad Rol Laboral-Cobranza 350-2019", "d": "Se confirmó la sentencia que concedió a un trabajador de ASMAR, con más de 45 años de servicio, la indemnización por todo el período trabajado."}, {"t": "Despido por ausencia injustificada: qué es \"justificado\" y cuándo es grave", "c": "Despido", "n": 2, "tr": "Corte de Apelaciones de Concepción", "r": "Roles Reforma Laboral 529-2017 y 544-2017", "d": "Se acogieron los recursos de nulidad y se fijaron criterios de gravedad para aplicar las causales del artículo 160 N°3 y N°7 a un trabajador municipal de Lota."}, {"t": "Tutela por acoso laboral y autodespido de trabajadora de salud municipal", "c": "Tutela y libertad sindical", "n": 3, "tr": "Juzgado de Letras y Garantía de Lota", "r": "RIT T-3-2016, confirmada por la Corte de Apelaciones de Concepción (Rol 8-2017)", "d": "Se acogió la tutela y se condenó al pago de 8 remuneraciones (art. 489), indemnizaciones con recargo del 80%, feriado y la sanción de nulidad del despido por cotizaciones impagas."}, {"t": "Vulneración de la libertad sindical de dirigente de AFUDEM Lota", "c": "Tutela y libertad sindical", "n": 3, "tr": "Juzgado de Letras y Garantía de Lota", "r": "RIT T-12-2018", "d": "Se estableció que la Municipalidad de Lota cometió actos contrarios a la libertad sindical contra el secretario de la Asociación de Funcionarios del DAEM."}, {"t": "Fuero gremial de dirigentes de asistentes de la educación", "c": "Fueros", "n": 3, "tr": "Juzgado de Letras del Trabajo de Concepción", "r": "RIT O-338-2020", "d": "El despido se declaró nulo porque ambos dirigentes gozaban del fuero gremial del artículo 25 de la Ley 19.296."}, {"t": "Asignación de experiencia (\"bienios\") calculada sobre el sueldo base", "c": "Remuneraciones y bonos", "n": 3, "tr": "Juzgado de Letras de Tomé", "r": "RIT O-30-2019", "d": "Se condenó a la Municipalidad de Tomé al pago de más de 100 millones de pesos, al calcular la asignación sobre el sueldo base y no sobre la RBMN."}, {"t": "Bono de desempeño para 44 asistentes de la educación", "c": "Remuneraciones y bonos", "n": 3, "tr": "Juzgado de Letras y Garantía de Lota", "r": "RIT O-13-2019", "d": "Se condenó a la Municipalidad de Lota al pago del bono de desempeño laboral adeudado a 44 asistentes de la educación del DAEM."}, {"t": "Despido improcedente, bonos legales y nulidad del despido", "c": "Remuneraciones y bonos", "n": 3, "tr": "Juzgado de Letras de Purén", "r": "RIT O-3-2021", "d": "Se declaró improcedente el despido y se condenó al pago de remuneraciones, bonificaciones y cotizaciones adeudadas, con sanción de nulidad del despido."}, {"t": "Despido injustificado y asignación por desempeño en condiciones difíciles", "c": "Remuneraciones y bonos", "n": 3, "tr": "Juzgado de Letras de Bulnes", "r": "RIT O-16-2019", "d": "Se condenó a la Municipalidad de Quillón por despido injustificado y por la asignación de desempeño en condiciones difíciles (Leyes 19.464, 21.050 y 21.126)."}];
+const lvl={1:['Corte Suprema','st-ganada'],2:['Corte de Apelaciones','st-apel'],3:['Primera instancia','st-curso']};
+let cfil='Todas';const cf=document.getElementById('cf'),cg=document.getElementById('cases');
+const ccats=['Todas',...new Set(causas.map(c=>c.c))];
+const drawCF=()=>cf.innerHTML=ccats.map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${cfil===k}">${esc(k)}</button>`).join('');
+const drawC=()=>{const l=causas.filter(c=>cfil==='Todas'||c.c===cfil);cg.innerHTML=l.map(c=>`<article class="case"><div><span class="tag ${lvl[c.n][1]}">${lvl[c.n][0]}</span></div><h3>${esc(c.t)}</h3><div class="meta"><span>${esc(c.tr)}</span><span>${esc(c.r)}</span></div><p>${esc(c.d)}</p></article>`).join('')};
+cf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfil=b.dataset.k;drawCF();drawC()});
+drawCF();drawC();
+
+// Publicaciones: la más reciente aparece destacada. Agrega objetos al inicio del arreglo.
+const posts=[
+ {f:'2026-12-02',c:'Cambios legales',t:'Jornada de 42 horas: qué cambió y qué viene',r:'Desde abril de 2026 la jornada ordinaria máxima es de 42 horas semanales, y en 2028 llegará a 40. Te explico cómo revisar tu contrato.',b:'La Ley 21.561 rebaja la jornada de forma gradual: 44 horas desde abril de 2024, 42 desde abril de 2026 y 40 desde abril de 2028. La rebaja no puede significar una disminución de tu remuneración. Si tu empleador no ajustó la jornada o redujo tu sueldo, guarda tus liquidaciones y registros de asistencia: es una infracción que se puede denunciar ante la Inspección del Trabajo o reclamar judicialmente.'},
+ {f:'2026-11-24',c:'Sindicatos',t:'Fuero sindical: a quién protege y por cuánto tiempo',r:'Dirigentes, candidatos y trabajadores en negociación tienen protección contra el despido. Los casos y los plazos.',b:'El fuero impide despedir sin autorización previa del tribunal (desafuero). Protege a los directores sindicales durante su mandato y hasta seis meses después, a los candidatos en el período de elecciones y a los trabajadores involucrados en una negociación colectiva durante el proceso. Un despido de un trabajador con fuero sin desafuero es nulo y procede el reintegro.'},
+ {f:'2026-11-12',c:'Acoso y Ley Karin',t:'Ley Karin: qué debe hacer tu empleador cuando denuncias',r:'Desde agosto de 2024 toda empresa debe investigar las denuncias de acoso y adoptar medidas de resguardo de inmediato.',b:'La Ley 21.643 obliga a contar con un protocolo de prevención, recibir la denuncia, adoptar medidas de resguardo (como separar espacios o redistribuir jornada) e investigar en plazo, ya sea internamente o derivando a la Dirección del Trabajo. Si la empresa no actúa o te perjudica por denunciar, puede proceder una tutela de derechos fundamentales.'},
+ {f:'2026-10-30',c:'Despidos',t:'Antes de firmar el finiquito, revisa estas cinco cosas',r:'Firmar sin reserva puede cerrar la puerta a reclamar. Una lista simple para llevar a la notaría.',b:'Revisa que la causal coincida con la carta, que estén las indemnizaciones que correspondan, el feriado proporcional, las remuneraciones pendientes y que tus cotizaciones estén pagadas. Si no estás de acuerdo con algo, puedes firmar con reserva de derechos, escribiendo de tu puño y letra qué reclamarás. Sin esa reserva, el finiquito tiene poder liberatorio respecto de lo que en él se señala.'}];
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})};
+let pcat='Todo',q='';const pf=document.getElementById('pf'),pfe=document.getElementById('pfeat'),pm=document.getElementById('pmore');
+const cats=['Todo',...new Set(posts.map(p=>p.c))];
+const drawPF=()=>pf.innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${pcat===c}">${esc(c)}</button>`).join('');
+const card=(p,feat)=>`<article class="post ${feat?'feat':'mini'}"><div class="k">${fmt(p.f)} · ${esc(p.c)}</div><h3>${esc(p.t)}</h3><p style="margin:4px 0 0">${esc(p.r)}</p><details><summary>Leer completo</summary><div class="body">${esc(p.b)}</div></details></article>`;
+const drawP=()=>{const n=q.toLowerCase();const l=posts.filter(p=>(pcat==='Todo'||p.c===pcat)&&(!n||(p.t+p.r+p.b+p.c).toLowerCase().includes(n))).sort((a,b)=>b.f.localeCompare(a.f));
+ if(!l.length){pfe.innerHTML='<p class="empty">No encontré publicaciones con esa búsqueda.</p>';pm.innerHTML='';return}
+ pfe.innerHTML=card(l[0],true);pm.innerHTML=l.slice(1).map(p=>card(p,false)).join('')||'<p class="empty">Sin más publicaciones en este tema.</p>'};
+pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcat=b.dataset.c;drawPF();drawP()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawP()});
+drawPF();drawP();
+
+// Contacto: el sitio no envía correos; arma el mensaje para copiarlo.
+const f=document.getElementById('f'),out=document.getElementById('out');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('fn').value.trim(),m=document.getElementById('fm').value.trim(),t=document.getElementById('ft').value,d=document.getElementById('fd').value;
+ if(!n||!m){out.className='out on';out.textContent='Completa tu nombre y una breve descripción de lo que pasó.';return}
+ const txt=`Hola Pablo, soy ${n} (${t}).${d?' Fecha: '+fmt(d)+'.':''}\n\n${m}`;
+ out.className='out on';out.innerHTML=`<b>Tu mensaje está listo.</b> Cópialo y envíalo a pablo.ulloa@hotmail.es, o mándalo directo por WhatsApp.<pre>${esc(txt)}</pre><button type="button" class="btn" id="cp">Copiar mensaje</button> <a class="wa" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/56978538983?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a>`;
+ document.getElementById('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(_){ev.target.textContent='Selecciona el texto y cópialo'}});
+});
+}
+</script>
+</body>
+</html>
