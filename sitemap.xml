@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pabloulloa.cl/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://pabloulloa.cl/publicaciones/declaracion-relacion-laboral.html</loc>
@@ -11,5 +11,9 @@
   <url>
     <loc>https://pabloulloa.cl/publicaciones/asignacion-experiencia-educacion-municipal.pdf</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://pabloulloa.cl/publicaciones/embargabilidad-bienes-municipales.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
