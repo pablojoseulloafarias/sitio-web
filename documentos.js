@@ -76,8 +76,8 @@ formularios:[
 {g:'Declaraciones juradas',i:[
  doc('Término de contrato para el seguro de cesantía','Si no tienes finiquito, carta de aviso ni otro documento para cobrar el seguro.',[['Guía PDF',D+'119178_recurso_1.pdf'],['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-119178.html']],undefined,'afc'),
  doc('Término de contrato de casa particular','La misma declaración para trabajadoras y trabajadores de casa particular.',[['Guía PDF',D+'119179_recurso_1.pdf'],['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-119179.html']]),
- doc('Empleador que no tramita la licencia médica','Te permite presentarla tú ante la COMPIN o la Isapre.',[['Ficha PDF',C+'1387/1/pdf'],['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-116455.html']],'ChileAtiende y Dirección del Trabajo'),
- doc('Trabajo pesado','Uno de los antecedentes que pide la Comisión Ergonómica Nacional.',[['Ficha PDF',C+'80802/1/pdf'],['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-116452.html']],'ChileAtiende y Dirección del Trabajo'),
+ doc('Empleador que no tramita la licencia médica','Te permite presentarla tú ante la COMPIN, la Isapre o la caja de compensación.',[['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-116455.html']],'Dirección del Trabajo'),
+ doc('Trabajo pesado','Uno de los antecedentes que pide la Comisión Ergonómica Nacional.',[['Hacer el trámite','https://www.dt.gob.cl/portal/1626/w3-article-116452.html']],'Dirección del Trabajo'),
  doc('Pensión de alimentos en el finiquito','La firma quien representa al empleador al ratificar un finiquito.',[['PDF',D+'117245_recurso_1.pdf']],undefined,'empresa')]},
 {g:'Término del contrato',i:[
  doc('Renuncia voluntaria','Formulario oficial. Debe ratificarse ante un ministro de fe, como la Inspección del Trabajo o un notario.',[['PDF',D+'116645_recurso_2.pdf'],['Guía en línea',D+'116645_recurso_1.pdf']]),
@@ -88,8 +88,7 @@ formularios:[
 {g:'SUSESO: accidentes y licencias médicas',i:[
  doc('Denuncia de accidente del trabajo (DIAT)','También puedes presentarla tú si tu empleador no lo hace.',[['PDF',S+'606/articles-19908_formularios_diat.pdf']],'SUSESO','mutual trayecto'),
  doc('Denuncia de enfermedad profesional (DIEP)','Para una enfermedad causada por el trabajo.',[['PDF',S+'606/articles-19908_formularios_diep.pdf']],'SUSESO','mutual'),
- doc('Reclamo por licencia médica rechazada','Requisitos cuando el rechazo es por reposo injustificado.',[['Ficha PDF',C+'84456/1/pdf'],['Reclamar en SUSESO',S+'606/w3-article-40310.html']],'ChileAtiende y SUSESO','apelación compin'),
- doc('Licencia presentada fuera de plazo','Qué acompañar para reclamar.',[['Ficha PDF',C+'9620/1/pdf']],'ChileAtiende','apelación')]},
+ doc('Reclamo por licencia médica rechazada','Si es por reposo injustificado, antes debes pedir reposición ante la COMPIN.',[['Reclamar en SUSESO',S+'606/w3-article-40310.html']],'SUSESO','apelación compin')]},
 {g:'Contraloría: funcionarias y funcionarios públicos',i:[
  doc('Reclamo funcionario','Se presenta en línea. El plazo es de 10 días hábiles, o 60 si se trata de remuneraciones, asignaciones o viáticos.',[['Ficha PDF',C+'113234/1/pdf'],['Reglas del procedimiento, PDF','https://www.diariooficial.interior.gob.cl/publicaciones/2023/05/06/43544/01/2310227.pdf']],'ChileAtiende y Diario Oficial (Resolución 922 de 2023)','estatuto administrativo municipal sumario')]},
 {g:'Sindicatos y asociaciones',i:[
