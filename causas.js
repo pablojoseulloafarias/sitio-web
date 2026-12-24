@@ -1,4 +1,4 @@
-// Causas ganadas por Pablo Ulloa, verificadas una a una leyendo la sentencia en la Oficina Judicial Virtual (24-12-2026).
+// Precedentes de Pablo Ulloa, verificados una a una leyendo la sentencia en la Oficina Judicial Virtual (24-12-2026).
 // Regla: solo resultados favorables y firmes; sin nombres de clientes ni RUT. n: 1 Corte Suprema, 2 Corte de Apelaciones, 3 primera instancia · h: destacada
 const causas=(()=>{const CS='Corte Suprema',CC='Corte de Apelaciones de Concepción',LC='Juzgado de Letras del Trabajo de Concepción',LL='Juzgado de Letras y Garantía de Lota',LT='Juzgado de Letras de Tomé',LS='2º Juzgado de Letras del Trabajo de Santiago',L1='1º Juzgado de Letras del Trabajo de Santiago';
 const D='Despido',A='Autodespido',T='Tutela y libertad sindical',F='Fueros',H='Honorarios y relación laboral',R='Remuneraciones y bonos',P='Procedimiento',E='Defensa de empleadores';
