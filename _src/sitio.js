@@ -1,0 +1,90 @@
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={doc:'<path d="M10 4h18l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22h16M16 29h16M16 15h8" stroke="#a8844f" stroke-width="3"/>',
+shield:'<path d="M22 4 38 10v12c0 10-7 16-16 19C13 38 6 32 6 22V10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m15 22 5 5 10-11" fill="none" stroke="#a8844f" stroke-width="3.5"/>',
+coin:'<circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 12v20M27 16h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-7" fill="none" stroke="#a8844f" stroke-width="3"/>',
+group:'<circle cx="14" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 36c0-7 4-11 10-11s10 4 10 11M20 36c0-7 4-11 10-11s10 4 10 11" fill="none" stroke="#a8844f" stroke-width="3"/>',
+table:'<rect x="6" y="8" width="32" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 18h32M22 18v18" stroke="#a8844f" stroke-width="3"/>',
+law:'<path d="M22 6v32M10 38h24M8 12h28" stroke="currentColor" stroke-width="3"/><path d="M8 12 3 24h10zM36 12l-5 12h10z" fill="none" stroke="#a8844f" stroke-width="3"/>'};
+const svcs={p:[
+ {i:'doc',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar']},
+ {i:'shield',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar']},
+ {i:'coin',t:'Cobro de prestaciones',d:'Remuneraciones, horas extra, feriado o cotizaciones que no te pagaron.',l:['Horas extraordinarias','Feriado proporcional','Cotizaciones previsionales']}],
+s:[
+ {i:'group',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
+ {i:'law',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
+ {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}]};
+const $=i=>document.getElementById(i);
+// Menú en celular
+{const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a)})}
+// Enlaces antiguos (pabloulloa.cl/#causas) llevan a la página nueva
+if(location.pathname==='/'){const v={ayuda:'como-ayudo',fallos:'fallos',causas:'precedentes',terreno:'medios',medios:'medios',publicaciones:'publicaciones',plazos:'plazos',sobre:'sobre-mi',trayectoria:'sobre-mi',contacto:'contacto'};const ir=()=>{const d=v[location.hash.slice(1)];if(d)location.replace('/'+d+'/')};ir();addEventListener('hashchange',ir)}
+// Cada bloque funciona solo en la página que contiene su sección
+if($('svcs')){
+const sv=$('svcs');
+const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(b.dataset.w)}));
+drawS('p');
+}
+
+// Causas: precedentes del CV. Agrega objetos aquí. n: 1 Corte Suprema · 2 Corte de Apelaciones · 3 primera instancia
+const lvl={1:['Corte Suprema','st-ganada'],2:['Corte de Apelaciones','st-apel'],3:['Primera instancia','st-curso']};
+const fdia=x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})};
+const chips=(el,l,on)=>el.innerHTML=l.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${on==k}">${esc(v)}</button>`).join('');
+// Causas: destacadas primero, luego por instancia y fecha
+if($('cases')){let nv='0',tema='',ver=9;const cf=document.getElementById('cf'),ct=document.getElementById('ct'),cg=document.getElementById('cases'),cm=document.getElementById('cmas'),cn=document.getElementById('ccount');
+const ord=[...causas].sort((a,b)=>(b.h||0)-(a.h||0)||a.n-b.n||b.f.localeCompare(a.f));
+ct.innerHTML='<option value="">Todos los temas</option>'+[...new Set(causas.map(c=>c.c))].sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option>${esc(c)}</option>`).join('');
+const draw=()=>{chips(cf,[['0','Todas'],['1','Corte Suprema'],['2','Cortes de Apelaciones'],['3','Primera instancia']],nv);
+ const l=ord.filter(c=>(nv=='0'||c.n==nv)&&(!tema||c.c==tema));
+ cg.innerHTML=l.slice(0,ver).map(c=>`<article class="case"><div><span class="tag ${lvl[c.n][1]}">${lvl[c.n][0]}</span></div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="fte"><b>Fuente:</b> sentencia de ${fdia(c.f)}, ${esc(c.tr)}. ${esc(c.r)}.</div></article>`).join('')||'<p class="empty">No hay causas publicadas con ese filtro.</p>';
+ cn.textContent=l.length?`Mostrando ${Math.min(ver,l.length)} de ${l.length}`:'';cm.hidden=l.length<=ver};
+cf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nv=b.dataset.k;ver=9;draw()});
+ct.addEventListener('change',()=>{tema=ct.value;ver=9;draw()});
+cm.addEventListener('click',()=>{const n=ver;ver+=12;draw();const x=cg.children[n];if(x){x.tabIndex=-1;x.focus({preventScroll:true})}});draw()}
+// Fallos relevantes
+if($('fl')){let fn='0',ver=6;const ff=document.getElementById('ff'),fl=document.getElementById('fl'),fm=document.getElementById('fmas');
+const ln=([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const draw=()=>{chips(ff,[['0','Todos'],['1','Corte Suprema'],['2','Cortes de Apelaciones']],fn);const l=fallos.filter(x=>fn=='0'||x.n==fn).sort((a,b)=>b.f.localeCompare(a.f));
+ fl.innerHTML=l.slice(0,ver).map(x=>`<article class="fallo"><div class="k">${esc(x.tr)}<br>${fdia(x.f)}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><p><b>Por qué importa.</b> ${esc(x.p)}</p><div class="fte"><b>Fuente oficial:</b> ${esc(x.r)}. ${ln(x.s)}${x.dc?', publicada por Diario Constitucional':''}${x.x?' · '+ln(x.x):''}</div></div></article>`).join('');fm.hidden=l.length<=ver};
+ff.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn=b.dataset.k;ver=6;draw()});
+fm.addEventListener('click',()=>{const n=ver;ver+=20;draw();const x=fl.children[n];if(x){x.tabIndex=-1;x.focus({preventScroll:true})}});draw()}
+
+// Publicaciones: la más reciente aparece destacada. Agrega objetos al inicio del arreglo.
+const posts=[
+ {f:'2026-12-19',c:'Opinión',t:'El debate sobre la embargabilidad de los bienes municipales',r:'Por qué la inembargabilidad del artículo 32 de la Ley 18.695 no puede ser un escudo absoluto frente a las sentencias laborales, incluso respecto de fondos de libre disposición como el Royalty Minero.',b:'Convertir la inembargabilidad municipal en un blindaje generalizado deja sin efecto práctico las sentencias laborales y entrega su cumplimiento a la voluntad del propio deudor. Los aportes del Royalty Minero son de libre disposición y la ley no los declara inembargables; la jurisprudencia exige texto legal expreso o afectación material acreditada a un servicio que no puede paralizarse. La embargabilidad debe ser la regla y la inembargabilidad, una excepción estricta.',u:'/publicaciones/embargabilidad-bienes-municipales.html'},
+ {f:'2026-12-10',c:'Opinión',t:'Asignación de experiencia en la educación municipal: el plazo de prescripción de cinco años y la controversia sobre su base de cálculo',r:'Por qué los bienios y trienios de los asistentes de la educación municipal prescriben a los cinco años y sobre qué sueldo debe calcularse su porcentaje.',b:'Los bienios y trienios de los asistentes de la educación municipal nacen de reglamentos y decretos alcaldicios, no del Código del Trabajo. Por eso no les resulta aplicable el plazo de dos años ni el de seis meses de ese código: rige la prescripción quinquenal del Código Civil, que permite reclamar las diferencias devengadas hasta cinco años hacia atrás. Además, el porcentaje de antigüedad debe aplicarse sobre el sueldo base real de cada trabajador y no sobre la Remuneración Básica Mínima Nacional de los docentes. Lo explico con dos causas en las que litigué en Concepción y Tomé.',u:'/publicaciones/asignacion-experiencia-educacion-municipal.pdf'},
+ {f:'2026-12-08',c:'Opinión',t:'La declaración de relación laboral: el caballo de Troya jurídico laboral',r:'Cómo la acción declarativa de relación laboral, con dos años de prescripción, permite llevar al juicio otras acciones que de otro modo caducarían.',b:'Contratar a honorarios no basta para evitar el Código del Trabajo. Si el vínculo cumple los indicios de subordinación y dependencia, la acción declarativa puede deducirse hasta dos años después del término de los servicios y, en el mismo libelo, incluir el despido, las cotizaciones impagas, el feriado y las prestaciones. Las diferencias entre el sector privado y el Estado cambian el alcance de la sanción de nulidad del despido.',u:'/publicaciones/declaracion-relacion-laboral.html'},
+ {f:'2026-12-02',c:'Cambios legales',t:'Jornada de 42 horas: qué cambió y qué viene',r:'Desde abril de 2026 la jornada ordinaria máxima es de 42 horas semanales, y en 2028 llegará a 40. Te explico cómo revisar tu contrato.',b:'La Ley 21.561 rebaja la jornada de forma gradual: 44 horas desde abril de 2024, 42 desde abril de 2026 y 40 desde abril de 2028. La rebaja no puede significar una disminución de tu remuneración. Si tu empleador no ajustó la jornada o redujo tu sueldo, guarda tus liquidaciones y registros de asistencia: es una infracción que se puede denunciar ante la Inspección del Trabajo o reclamar judicialmente.'},
+ {f:'2026-11-24',c:'Sindicatos',t:'Fuero sindical: a quién protege y por cuánto tiempo',r:'Dirigentes, candidatos y trabajadores en negociación tienen protección contra el despido. Los casos y los plazos.',b:'El fuero impide despedir sin autorización previa del tribunal (desafuero). Protege a los directores sindicales durante su mandato y hasta seis meses después, a los candidatos en el período de elecciones y a los trabajadores involucrados en una negociación colectiva durante el proceso. Un despido de un trabajador con fuero sin desafuero es nulo y procede el reintegro.'},
+ {f:'2026-11-12',c:'Acoso y Ley Karin',t:'Ley Karin: qué debe hacer tu empleador cuando denuncias',r:'Desde agosto de 2024 toda empresa debe investigar las denuncias de acoso y adoptar medidas de resguardo de inmediato.',b:'La Ley 21.643 obliga a contar con un protocolo de prevención, recibir la denuncia, adoptar medidas de resguardo (como separar espacios o redistribuir jornada) e investigar en plazo, ya sea internamente o derivando a la Dirección del Trabajo. Si la empresa no actúa o te perjudica por denunciar, puede proceder una tutela de derechos fundamentales.'},
+ {f:'2026-10-30',c:'Despidos',t:'Antes de firmar el finiquito, revisa estas cinco cosas',r:'Firmar sin reserva puede cerrar la puerta a reclamar. Una lista simple para llevar a la notaría.',b:'Revisa que la causal coincida con la carta, que estén las indemnizaciones que correspondan, el feriado proporcional, las remuneraciones pendientes y que tus cotizaciones estén pagadas. Si no estás de acuerdo con algo, puedes firmar con reserva de derechos, escribiendo de tu puño y letra qué reclamarás. Sin esa reserva, el finiquito tiene poder liberatorio respecto de lo que en él se señala.'}];
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})};
+if($('pfeat')){
+let pcat='Todo',q='';const pf=document.getElementById('pf'),pfe=document.getElementById('pfeat'),pm=document.getElementById('pmore');
+const cats=['Todo',...new Set(posts.map(p=>p.c))];
+const drawPF=()=>pf.innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${pcat===c}">${esc(c)}</button>`).join('');
+const card=(p,feat)=>`<article class="post ${feat?'feat':'mini'}"><div class="k">${fmt(p.f)} · ${esc(p.c)}</div><h3>${esc(p.t)}</h3><p style="margin:4px 0 0">${esc(p.r)}</p><details><summary>Leer completo</summary><div class="body">${esc(p.b)}</div></details>${p.u?`<p style="margin:10px 0 0"><a href="${p.u}">Leer el artículo completo</a></p>`:''}</article>`;
+const drawP=()=>{const n=q.toLowerCase();const l=posts.filter(p=>(pcat==='Todo'||p.c===pcat)&&(!n||(p.t+p.r+p.b+p.c).toLowerCase().includes(n))).sort((a,b)=>b.f.localeCompare(a.f));
+ if(!l.length){pfe.innerHTML='<p class="empty">No encontré publicaciones con esa búsqueda.</p>';pm.innerHTML='';return}
+ pfe.innerHTML=card(l[0],true);pm.innerHTML=l.slice(1).map(p=>card(p,false)).join('')||'<p class="empty">Sin más publicaciones en este tema.</p>'};
+pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcat=b.dataset.c;drawPF();drawP()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawP()});
+drawPF();drawP();
+}
+// Portada: lo último
+if($('ult')){const u=(k,x,h)=>`<li><small>${k} · ${fmt(x.f)}</small><a href="${h}">${esc(x.t)}</a></li>`;const z=l=>[...l].sort((a,b)=>b.f.localeCompare(a.f));
+ $('ult').innerHTML=z(fallos).slice(0,3).map(x=>u(x.n==1?'Fallo, Corte Suprema':'Fallo, Corte de Apelaciones',x,'/fallos/')).join('');$('ulp').innerHTML=z(posts).slice(0,3).map(x=>u(x.c,x,x.u||'/publicaciones/')).join('')}
+
+if($('f')){
+// Contacto: el sitio no envía correos; arma el mensaje para copiarlo.
+const f=document.getElementById('f'),out=document.getElementById('out');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('fn').value.trim(),m=document.getElementById('fm').value.trim(),t=document.getElementById('ft').value,d=document.getElementById('fd').value;
+ if(!n||!m){out.className='out on';out.textContent='Completa tu nombre y una breve descripción de lo que pasó.';return}
+ const txt=`Hola Pablo, soy ${n} (${t}).${d?' Fecha: '+fmt(d)+'.':''}\n\n${m}`;
+ out.className='out on';out.innerHTML=`<b>Tu mensaje está listo.</b> Cópialo y envíalo a pablo.ulloa@hotmail.es, o mándalo directo por WhatsApp.<pre>${esc(txt)}</pre><button type="button" class="btn" id="cp">Copiar mensaje</button> <a class="wa" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/56978538983?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a>`;
+ document.getElementById('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(_){ev.target.textContent='Selecciona el texto y cópialo'}});
+});
+}
+}

@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Arma el sitio: python3 _src/construir.py
+Edita los textos en _src/secciones/ y vuelve a ejecutar. No edites los index.html a mano."""
+import re,html,hashlib,datetime
+from pathlib import Path
+R=Path(__file__).resolve().parent.parent;S=R/'_src';L=lambda p:(S/p).read_text().strip()
+MARCA='Pablo José Ulloa Farías · Abogado Laboral';U='https://pabloulloa.cl'
+# carpeta, menú, título, descripción, secciones
+P=[
+('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Despidos, tutela de derechos, Ley Karin, negociación colectiva y defensa de sindicatos. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','portada-accesos']),
+('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Defensa laboral para trabajadores y sindicatos: despidos, tutela de derechos, cobro de prestaciones y negociación colectiva.',['ayuda']),
+('orientacion','Calculadora',None,None,None),
+('plazos','Plazos','Plazos para demandar','Plazos generales del Código del Trabajo para reclamar un despido, una vulneración de derechos o prestaciones adeudadas.',['plazos']),
+('precedentes','Precedentes','Precedentes','Sentencias favorables en causas laborales en que ha participado Pablo Ulloa, con tribunal, fecha y rol.',['causas']),
+('fallos','Fallos','Fallos relevantes','Sentencias laborales recientes de la Corte Suprema y las Cortes de Apelaciones, explicadas en simple y con enlace a la sentencia.',['fallos']),
+('publicaciones','Publicaciones','Publicaciones y noticias','Columnas y explicaciones sobre derecho laboral chileno: despidos, Ley Karin, sindicatos y cambios legales.',['publicaciones']),
+('medios','Medios','En los medios y en terreno','Columnas, entrevistas, exposiciones y capacitaciones de Pablo Ulloa.',['medios','terreno']),
+('sobre-mi','Sobre mí','Sobre mí','Trayectoria, formación y roles directivos de Pablo José Ulloa Farías, abogado laboral en Concepción.',['sobre','trayectoria']),
+('contacto','Contacto','Contacto','Escríbele a Pablo Ulloa, abogado laboral en Concepción, con atención en todo Chile. Teléfono, WhatsApp y correo.',['contacto']),
+]
+(R/'estilos.css').write_text(L('estilos-base.css')+'\n'+L('estilos-paginas.css')+'\n')
+(R/'sitio.js').write_text(L('sitio.js')+'\n')
+v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
+for d,m,t,desc,sec in P:
+    if sec is None:continue
+    url=f'{U}/{d}/' if d else U+'/'
+    menu=''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==d else '')+f'>{b}</a>' for a,b,*_ in P if b)
+    cuerpo='\n\n'.join(L(f'secciones/{x}.html') for x in sec)
+    if d:
+        cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
+        if d!='contacto':cuerpo+='\n\n'+L('secciones/llamado.html')
+    titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
+    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes')) if c]+['sitio.js']
+    e=html.escape
+    pag=f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="{MARCA}">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{U}/img/retrato.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{L('icono-y-fuentes.html')}
+<link rel="stylesheet" href="{v('estilos.css')}">
+{L('datos.html') if not d else ''}
+</head>
+<body>
+{L('cabecera.html').replace('{{menu}}',menu)}
+<main{' class="pag"' if d else ''}>
+{cuerpo}
+</main>
+{L('pie.html')}
+{chr(10).join(f'<script src="{v(x)}"></script>' for x in js)}
+</body>
+</html>
+'''
+    (R/d).mkdir(exist_ok=True);(R/d/'index.html').write_text(pag)
+hoy=datetime.date.today().isoformat()
+urls=[f'{U}/{d}/' if d else U+'/' for d,*_ in P]+[f'{U}/publicaciones/{f.name}' for f in sorted((R/'publicaciones').iterdir()) if f.name!='index.html']
+(R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+print(len(urls),'direcciones')
