@@ -67,6 +67,6 @@ for d,m,t,desc,sec in P:
 '''
     (R/d).mkdir(exist_ok=True);(R/d/'index.html').write_text(pag)
 hoy=datetime.date.today().isoformat()
-urls=[f'{U}/{d}/' if d else U+'/' for d,*_ in P]+[f'{U}/publicaciones/{f.name}' for f in sorted((R/'publicaciones').iterdir()) if f.name!='index.html']
+urls=[f'{U}/{d}/' if d else U+'/' for d,*_ in P]+[f'{U}/publicaciones/{f.name}' for f in sorted((R/'publicaciones').iterdir()) if f.name!='index.html']+[f'{U}/documentos/{f.name}' for f in sorted((R/'documentos').glob('*.pdf'))]
 (R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 print(len(urls),'direcciones')

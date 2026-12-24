@@ -1,4 +1,4 @@
-// Documentos laborales. Todos los enlaces llevan al sitio oficial o a una copia de la versión oficial; se abrieron el 24-12-2026.
+// Documentos laborales. Salvo el grupo «guias», que es material propio con sus fuentes al final, todos los enlaces llevan al sitio oficial o a una copia de la versión oficial; se abrieron el 24-12-2026.
 // g: grupo · t: título · d: para qué sirve · l: [[texto, enlace], …] · f: fuente · k: palabras para el buscador
 const documentos=(()=>{
 const D='https://www.dt.gob.cl/portal/1626/articles-',J='https://www.dt.gob.cl/legislacion/1624/articles-',S='https://www.suseso.gob.cl/',C='https://www.chileatiende.gob.cl/fichas/';
@@ -106,4 +106,8 @@ formularios:[
  doc('Ley Karin: derivar o informar una investigación','Manual para la empresa que recibe una denuncia.',[['Manual PDF',D+'126453_recurso_1.pdf']],undefined,'empleador acoso'),
  doc('Recurso contra una multa','Solicitud para pedir reconsideración o sustitución. El formulario indica 30 días hábiles administrativos.',[['PDF',D+'89195_recurso_1.pdf'],['Declaración jurada, PDF',D+'89194_recurso_1.pdf']],undefined,'empleador'),
  doc('Tipificador de infracciones','Qué hechos multa la Inspección y con qué montos. Versión del 15-09-2026.',[['PDF',D+'108710_recurso_1.pdf']],undefined,'empleador multas')]}
+],
+guias:[
+{g:'Guías para trabajadoras y trabajadores',i:[
+ doc('Guía de acoso laboral: ¿me están acosando en el trabajo?','Señales, ejemplos, un test, cómo juntar pruebas y dónde denunciar. Trae una bitácora y un modelo de denuncia para imprimir.',[['PDF, 17 páginas','/documentos/guia-acoso-laboral.pdf']],'Pablo José Ulloa Farías. Fuentes oficiales al final de la guía','ley karin mobbing hostigamiento maltrato denuncia tutela autodespido')]}
 ]}})();

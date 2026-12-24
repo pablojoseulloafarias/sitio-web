@@ -82,7 +82,7 @@ document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawP
 drawPF();drawP();
 }
 // Documentos laborales
-if($('dl')){const T={normas:'Normas',formularios:'Formularios y declaraciones'};let v=location.hash==='#formularios'?'formularios':'normas';const s=$('dq'),nz=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+if($('dl')){const T={normas:'Normas',formularios:'Formularios y declaraciones',guias:'Guías'};let v=T[location.hash.slice(1)]?location.hash.slice(1):'normas';const s=$('dq'),nz=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const it=x=>`<li><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><small>${esc(x.f)}</small></div><div class="dlk">${x.l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(x.t+': '+t)}">${esc(t)}</a>`).join('')}</div></li>`;
 const draw=()=>{const q=nz(s.value.trim()).split(/\s+/).filter(Boolean);const cu=k=>documentos[k].map(g=>({g:g.g,i:g.i.filter(x=>{const h=nz([x.t,x.d,x.f,x.k,g.g].join(' '));return q.every(w=>h.includes(w))})})).filter(g=>g.i.length);
  const n={};for(const k in T)n[k]=cu(k).reduce((a,g)=>a+g.i.length,0);
