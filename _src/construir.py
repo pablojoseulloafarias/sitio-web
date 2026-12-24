@@ -7,10 +7,11 @@ R=Path(__file__).resolve().parent.parent;S=R/'_src';L=lambda p:(S/p).read_text()
 MARCA='Pablo José Ulloa Farías · Abogado Laboral';U='https://pabloulloa.cl'
 # carpeta, menú, título, descripción, secciones
 P=[
-('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Despidos, tutela de derechos, Ley Karin, negociación colectiva y defensa de sindicatos. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','portada-accesos']),
-('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Defensa laboral para trabajadores y sindicatos: despidos, tutela de derechos, cobro de prestaciones y negociación colectiva.',['ayuda']),
+('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Asesoría a trabajadores, sindicatos y empresas: despidos, Ley Karin, negociación colectiva y cumplimiento laboral. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','portada-accesos']),
+('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Asesoría laboral para trabajadores, sindicatos y empresas: despidos, tutela de derechos, negociación colectiva, Ley Karin y cumplimiento.',['ayuda']),
 ('orientacion','Calculadora',None,None,None),
 ('plazos','Plazos','Plazos para demandar','Plazos generales del Código del Trabajo para reclamar un despido, una vulneración de derechos o prestaciones adeudadas.',['plazos']),
+('documentos','Documentos','Documentos laborales','Código del Trabajo, leyes, dictámenes de la Dirección del Trabajo, Contraloría y SUSESO, poderes, declaraciones y formularios laborales para descargar.',['documentos']),
 ('precedentes','Precedentes','Precedentes','Sentencias favorables en causas laborales en que ha participado Pablo Ulloa, con tribunal, fecha y rol.',['causas']),
 ('fallos','Fallos','Fallos relevantes','Sentencias laborales recientes de la Corte Suprema y las Cortes de Apelaciones, explicadas en simple y con enlace a la sentencia.',['fallos']),
 ('publicaciones','Publicaciones','Publicaciones y noticias','Columnas y explicaciones sobre derecho laboral chileno: despidos, Ley Karin, sindicatos y cambios legales.',['publicaciones']),
@@ -18,7 +19,7 @@ P=[
 ('sobre-mi','Sobre mí','Sobre mí','Trayectoria, formación y roles directivos de Pablo José Ulloa Farías, abogado laboral en Concepción.',['sobre','trayectoria']),
 ('contacto','Contacto','Contacto','Escríbele a Pablo Ulloa, abogado laboral en Concepción, con atención en todo Chile. Teléfono, WhatsApp y correo.',['contacto']),
 ]
-(R/'estilos.css').write_text(L('estilos-base.css')+'\n'+L('estilos-paginas.css')+'\n')
+(R/'estilos.css').write_text(L('estilos-base.css')+'\n'+L('estilos-paginas.css')+'\n'+L('estilos-tema.css')+'\n')
 (R/'sitio.js').write_text(L('sitio.js')+'\n')
 v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for d,m,t,desc,sec in P:
@@ -30,7 +31,7 @@ for d,m,t,desc,sec in P:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
         if d!='contacto':cuerpo+='\n\n'+L('secciones/llamado.html')
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
-    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes')) if c]+['sitio.js']
+    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+['sitio.js']
     e=html.escape
     pag=f'''<!DOCTYPE html>
 <html lang="es">

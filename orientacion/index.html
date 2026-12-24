@@ -7,16 +7,16 @@
 <meta name="description" content="Calcula qué montos laborales puedes demandar y hasta qué día, con la ley o el fallo que respalda cada uno. Para trabajadores, empresas, sindicatos, docentes y asistentes de la educación.">
 <link rel="canonical" href="https://pabloulloa.cl/orientacion/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121316);--paper:light-dark(#f3f0eb,#1b1c20);--ink:light-dark(#1b1d24,#efece6);--soft:light-dark(#5c5a57,#b5b1aa);--red:light-dark(#5a1e2c,#7a2a3c);--deep:light-dark(#3d1420,#3a1019);--cream:#fbf8f3;--gold:light-dark(#a8844f,#c9a873);--steel:light-dark(#2c3a4a,#9fb4c7);--line:light-dark(#ddd6cc,#36373e);--card:light-dark(#fff,#1f2026);--wine:light-dark(#5a1e2c,#e9b7c2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--paper:light-dark(#f5f6f8,#1d1f24);--ink:light-dark(#1b1d24,#efece6);--soft:light-dark(#5c5a57,#b5b1aa);--red:light-dark(#7b2039,#963350);--deep:light-dark(#4f1424,#3f111d);--cream:#fbf8f3;--gold:light-dark(#a8844f,#c9a873);--steel:light-dark(#2c3a4a,#9fb4c7);--line:light-dark(#ddd6cc,#36373e);--card:light-dark(#fff,#1f2026);--wine:light-dark(#5a1e2c,#e9b7c2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
 .w{max-width:1080px;margin:0 auto;padding-inline:max(18px,4vw)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:3px;border:1px solid currentColor;background:none;font-weight:700;text-decoration:none;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:10px;border:1px solid currentColor;background:none;font-weight:700;text-decoration:none;color:inherit;cursor:pointer}
 .solid{background:var(--red);color:var(--cream);border-color:var(--red)}
 :focus-visible{outline:3px solid var(--steel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,7 +29,7 @@ header{background:var(--deep);color:var(--cream);border-bottom:1px solid #c9a873
 header .w{display:flex;align-items:center;gap:12px;padding-block:10px}
 header svg{width:38px;height:38px;flex:none}
 header a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;margin-inline-end:auto}
-header b{display:block;font:500 17px/1.1 "Cormorant Garamond",serif;letter-spacing:.06em}header small{color:#e7d3ad;font-size:13px}
+header b{display:block;font:500 17px/1.1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.06em}header small{color:#e7d3ad;font-size:13px}
 header button{background:none;border:0;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
 </style>
 <header><div class="w"><a href="https://pabloulloa.cl/"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><g fill="none" stroke="#e7d3ad" stroke-linecap="round" stroke-linejoin="round"><path d="M48.65 71.51 L48.96 69.05 L51.04 69.05 L51.35 71.51 L53.90 72.34 L53.90 72.34 L55.60 70.53 L57.27 71.75 L56.08 73.92 L57.66 76.10 L57.66 76.10 L60.10 75.63 L60.74 77.60 L58.49 78.65 L58.49 81.35 L58.49 81.35 L60.74 82.40 L60.10 84.37 L57.66 83.90 L56.08 86.08 L56.08 86.08 L57.27 88.25 L55.60 89.47 L53.90 87.66 L51.35 88.49 L51.35 88.49 L51.04 90.95 L48.96 90.95 L48.65 88.49 L46.10 87.66 L46.10 87.66 L44.40 89.47 L42.73 88.25 L43.92 86.08 L42.34 83.90 L42.34 83.90 L39.90 84.37 L39.26 82.40 L41.51 81.35 L41.51 78.65 L41.51 78.65 L39.26 77.60 L39.90 75.63 L42.34 76.10 L43.92 73.92 L43.92 73.92 L42.73 71.75 L44.40 70.53 L46.10 72.34 L48.65 71.51Z" stroke-width="1.6"/><circle cx="50" cy="80" r="3.2" stroke-width="1.6"/><path d="M50 69V16" stroke-width="1.6"/><path d="M16 27H84" stroke-width="1.6"/><path d="M22 27V44M78 27V44" stroke-width=".9"/><path d="M12 44Q22 53 32 44M68 44Q78 53 88 44" stroke-width="1.6"/><path d="M12 44H32M68 44H88" stroke-width=".9"/></g><circle cx="50" cy="13" r="2.4" fill="#e7d3ad"/></svg><span><b>Pablo José Ulloa Farías</b><small>Abogado, Derecho del Trabajo</small></span></a><button id="verF" type="button">Fuentes</button></div></header>
@@ -38,9 +38,9 @@ header button{background:none;border:0;min-height:44px;padding:0 6px;text-decora
 .hero{background:linear-gradient(115deg,var(--red),var(--deep));color:var(--cream)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 48px;align-items:center;padding-block:clamp(28px,5vw,64px)}
 .hero h1{font-size:clamp(38px,6vw,60px);font-weight:600}.hero p{max-width:46ch;margin:14px 0 22px}
-.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;outline:1px solid #c9a873;outline-offset:8px}
-.who{display:grid;gap:10px}.who button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:start;background:var(--cream);color:#2a1218;border:0;border-radius:3px;padding:14px 18px;cursor:pointer}
-.who b{font:700 23px/1.15 "Cormorant Garamond",serif}.who span{grid-column:1;font-size:14px;color:#5b4a4c}.who i{grid-area:1/2/3/3;font:600 30px/1 "Cormorant Garamond",serif;color:#5a1e2c}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;outline:1px solid #c9a873;outline-offset:8px}
+.who{display:grid;gap:10px}.who button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:start;background:var(--cream);color:#2a1218;border:0;border-radius:10px;padding:14px 18px;cursor:pointer}
+.who b{font:700 23px/1.15 "Schibsted Grotesk",system-ui,sans-serif}.who span{grid-column:1;font-size:14px;color:#5b4a4c}.who i{grid-area:1/2/3/3;font:600 30px/1 "Schibsted Grotesk",system-ui,sans-serif;color:#5a1e2c}
 .who button:hover{background:#f0e4cf}
 .how{padding-block:32px 44px}.how h2{font-size:32px;margin-bottom:16px}.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin:0;padding:0;list-style:none}.how li{border-top:2px solid var(--gold);padding-top:10px}.how b{display:block}
 .how li span{color:var(--soft)}
@@ -54,19 +54,19 @@ header button{background:none;border:0;min-height:44px;padding:0 6px;text-decora
 <style>
 .tool{background:var(--paper)}.tool .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:center;padding-block:26px}.tool h2{font-size:30px}.tool p{margin:6px 0 0;max-width:62ch;color:var(--soft)}@media(max-width:600px){.tool .w{grid-template-columns:1fr}.tool .btn+div{margin-top:20px}}
 .tsc{width:100%;border-collapse:collapse;margin:6px 0 16px;font-variant-numeric:tabular-nums;font-size:15px}
-.dm{position:relative;height:26px;background:var(--line);border-radius:3px;margin-top:18px}.dm i{position:absolute;top:0;bottom:0;background:var(--red);border-radius:3px}.dm u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--gold)}.dml{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.dm{position:relative;height:26px;background:var(--line);border-radius:10px;margin-top:18px}.dm i{position:absolute;top:0;bottom:0;background:var(--red);border-radius:10px}.dm u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--gold)}.dml{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .tsc th{font-size:13px;font-weight:700;color:var(--soft);vertical-align:bottom;line-height:1.3}.tsc th,.tsc td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:end}.tsc :is(th,td):first-child{text-align:start;padding-inline-start:0}.tsc :is(th,td):last-child{padding-inline-end:0;font-weight:700}.tsc tfoot td{border-bottom:0;border-top:2px solid var(--gold);font-weight:700}@media(max-width:480px){.tsc{font-size:13px}}
 .mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 </style>
 <section class="tool"><div class="w"><div><h2>Calcula tu semana corrida</h2><p>Si ganas comisiones, tratos o por producción, los domingos y festivos se pagan aparte. Ves lo que se debe mes a mes.</p></div><button class="btn solid" id="scb" type="button">Calcular semana corrida</button><div><h2>Estima el daño moral</h2><p>Por accidente, enfermedad laboral o acoso. Compara tu caso con el baremo del Poder Judicial y fallos recientes.</p></div><button class="btn solid" id="dmb" type="button">Estimar daño moral</button><div><h2>Trabajo en educación</h2><p>Docentes y asistentes, de colegios públicos o particulares: bienios, tramo, BRP, bonos, término y retiro.</p></div><button class="btn solid" id="edb" type="button">Entrar a educación</button></div></section>
 <section class="how w"><h2>Así funciona, sin registrarte</h2><ol><li><b>Respondes</b><span>Una pregunta por pantalla. Si no sabes un dato, puedes seguir igual.</span></li><li><b>Ves tu cálculo</b><span>Montos, fechas límite y la fuente legal o judicial de cada concepto.</span></li><li><b>Lo conversas</b><span>La primera consulta con el abogado es gratuita. Tus datos no se guardan ni se envían salvo que tú los mandes.</span></li></ol></section></div>
 <style>
-.q{max-width:680px;padding-block:22px 60px}.bar{height:4px;background:var(--line);border-radius:2px;margin:6px 0 24px}.bar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .25s}
+.q{max-width:680px;padding-block:22px 60px}.bar{height:4px;background:var(--line);border-radius:10px;margin:6px 0 24px}.bar i{display:block;height:100%;background:var(--red);border-radius:10px;transition:width .25s}
 .back{background:none;border:0;min-height:44px;padding:0;cursor:pointer;font-weight:700;color:var(--soft)}
 .q h2{font-size:clamp(31px,6vw,42px);font-weight:600;outline:0}.q .h{color:var(--soft);margin:8px 0 0}
-.ops{display:grid;gap:10px;margin-top:22px}.op{display:block;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;cursor:pointer;min-height:54px}.op b{display:block;font-weight:700}.op span{color:var(--soft);font-size:14px}.op:hover,.op[aria-pressed=true]{border-color:var(--red);background:var(--paper)}
+.ops{display:grid;gap:10px;margin-top:22px}.op{display:block;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:54px}.op b{display:block;font-weight:700}.op span{color:var(--soft);font-size:14px}.op:hover,.op[aria-pressed=true]{border-color:var(--red);background:var(--paper)}
 label.f{display:block;margin-top:18px;font-weight:700}label.f small{display:block;font-weight:500;color:var(--soft);font-size:14px}
-input:not([type=checkbox]),select{width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1px solid light-dark(#8f877d,#777780);border-radius:3px;background:var(--card);font-size:17px}
+input:not([type=checkbox]),select{width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1px solid light-dark(#8f877d,#777780);border-radius:10px;background:var(--card);font-size:17px}
 .chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:#5a1e2c}
 .err{color:light-dark(#a3141f,#ff9da5);font-weight:700;margin:16px 0 0}.go{width:100%;margin-top:26px}
 details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:700;padding-block:10px}
@@ -74,7 +74,7 @@ details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:7
 <section id="q" class="q w" hidden></section>
 <style>
 .r1{background:linear-gradient(115deg,var(--red),var(--deep));color:var(--cream);padding-block:26px 30px}.r1 .back{color:#e7d3ad}
-.r1 h2{font-size:clamp(27px,5vw,36px);font-weight:600}.big{font:600 clamp(46px,12vw,78px)/1 "Cormorant Garamond",serif;margin:10px 0 4px;overflow-wrap:normal}.r1 p{max-width:60ch;margin:6px 0}
+.r1 h2{font-size:clamp(27px,5vw,36px);font-weight:600}.big{font:600 clamp(46px,12vw,78px)/1 "Schibsted Grotesk",system-ui,sans-serif;margin:10px 0 4px;overflow-wrap:normal}.r1 p{max-width:60ch;margin:6px 0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px}
 .dots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:16px 0 10px;max-width:430px}.dots i{aspect-ratio:1;border-radius:50%;border:1px solid #c9a873}.dots .u{background:#c9a873}.dots .s{background:repeating-linear-gradient(45deg,#c9a873 0 2px,transparent 2px 5px)}.dots .x{border-color:rgba(231,211,173,.3)}.dots .l{background:var(--cream);border-color:var(--cream)}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.key span{display:flex;align-items:center;gap:7px}.key .dots{display:block;margin:0;width:13px;flex:none}.key .dots i{display:block}
@@ -83,12 +83,12 @@ details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:7
 .it{border-top:1px solid var(--line)}.it summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;list-style:none}.it summary::-webkit-details-marker{display:none}
 .it summary em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}.it summary small{grid-column:1/-1;color:var(--soft);font-weight:500;font-size:14px}.it summary small u{color:var(--wine);text-underline-offset:3px}
 .it .in{padding:0 0 16px}.it .in p{margin:0 0 10px}.off em{text-decoration:line-through;color:var(--soft)}
-.src{display:grid;gap:8px;margin:0;padding:0;list-style:none}.src li{background:var(--paper);padding:10px 12px;border-radius:3px;font-size:14px}.src a{color:var(--wine);font-weight:700}
-.tg{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;margin-inline-end:6px;border:1px solid}.ley{color:light-dark(#2c3a4a,#bcd0e2)}.juris{color:light-dark(#5a1e2c,#e9b7c2)}.admin,.regl{color:light-dark(#6e5428,#e2c99b)}.calc{color:var(--soft);border-style:dashed}
+.src{display:grid;gap:8px;margin:0;padding:0;list-style:none}.src li{background:var(--paper);padding:10px 12px;border-radius:10px;font-size:14px}.src a{color:var(--wine);font-weight:700}
+.tg{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;margin-inline-end:6px;border:1px solid}.ley{color:light-dark(#2c3a4a,#bcd0e2)}.juris{color:light-dark(#5a1e2c,#e9b7c2)}.admin,.regl{color:light-dark(#6e5428,#e2c99b)}.calc{color:var(--soft);border-style:dashed}
 @media(max-width:480px){.it summary.rng{grid-template-columns:1fr}.it summary.rng em{text-align:start}}
-.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}.dt{font:600 25px/1.1 "Cormorant Garamond",serif;width:5.2em}.dt small{display:block;font:500 14px/1.3 Manrope,sans-serif;color:var(--soft)}.pv{color:light-dark(#a3141f,#ff9da5)!important}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}.dt{font:600 25px/1.1 "Schibsted Grotesk",system-ui,sans-serif;width:5.2em}.dt small{display:block;font:500 14px/1.3 "Schibsted Grotesk",system-ui,sans-serif;color:var(--soft)}.pv{color:light-dark(#a3141f,#ff9da5)!important}
 .pl>div{border-top:1px solid var(--line);padding-block:14px}.pl p{margin:4px 0 0;color:var(--soft);font-size:15px}.pl details summary{padding:6px 0;min-height:36px;font-size:14px;color:var(--wine)}
-.nt{background:var(--paper);padding:4px 18px;border-radius:3px;margin-top:18px}.nt li{margin:10px 0}.nt ul,.docs{padding-inline-start:20px}
+.nt{background:var(--paper);padding:4px 18px;border-radius:10px;margin-top:18px}.nt li{margin:10px 0}.nt ul,.docs{padding-inline-start:20px}
 .cta{background:var(--deep);color:var(--cream);margin-top:38px;padding-block:34px 40px}.cta h2{font-size:36px;font-weight:600}.cta p{max-width:58ch}.cta .btn{background:var(--cream);color:#3d1420;border-color:var(--cream)}.cta .o{background:none;color:inherit;border-color:#c9a873}.row{display:flex;flex-wrap:wrap;gap:12px}.cta input{background:rgba(255,255,255,.08);border-color:#c9a873;max-width:420px}.cta label{font-weight:700;display:block;margin-bottom:18px}
 .leg{font-size:14px;color:var(--soft);padding-block:20px 40px}
 @media(max-width:760px){.two{grid-template-columns:1fr}.dt{width:4.6em;font-size:22px}}

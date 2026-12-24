@@ -13,7 +13,11 @@ const svcs={p:[
 s:[
  {i:'group',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
  {i:'law',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
- {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}]};
+ {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}],
+e:[
+ {i:'table',t:'Cumplimiento laboral',d:'Revisión de contratos, jornada, reglamento interno y cotizaciones, para corregir a tiempo y evitar multas o juicios.',l:['Contratos y anexos','Jornada de 42 horas','Reglamento interno']},
+ {i:'shield',t:'Ley Karin',d:'Protocolo de prevención, procedimiento de investigación y capacitación para jefaturas y equipos.',l:['Protocolo y canal de denuncia','Investigaciones','Capacitación']},
+ {i:'law',t:'Defensa y fiscalizaciones',d:'Representación en juicios laborales, comparendos y recursos contra multas de la Inspección del Trabajo.',l:['Contestación de demandas','Comparendos de conciliación','Reconsideración de multas']}]};
 const $=i=>document.getElementById(i);
 // Menú en celular
 {const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a)})}
@@ -24,7 +28,7 @@ if($('svcs')){
 const sv=$('svcs');
 const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(b.dataset.w)}));
-drawS('p');
+{const k={trabajador:'p',sindicato:'s',empresa:'e'}[new URLSearchParams(location.search).get('para')]||'p';document.querySelector(`.who button[data-w=${k}]`).click()}
 }
 
 // Causas: precedentes del CV. Agrega objetos aquí. n: 1 Corte Suprema · 2 Corte de Apelaciones · 3 primera instancia
@@ -72,6 +76,15 @@ pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;drawP()});
 drawPF();drawP();
 }
+// Documentos laborales
+if($('dl')){const T={normas:'Normas',formularios:'Formularios y declaraciones'};let v=location.hash==='#formularios'?'formularios':'normas';const s=$('dq'),nz=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const it=x=>`<li><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><small>${esc(x.f)}</small></div><div class="dlk">${x.l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(x.t+': '+t)}">${esc(t)}</a>`).join('')}</div></li>`;
+const draw=()=>{const q=nz(s.value.trim()).split(/\s+/).filter(Boolean);const cu=k=>documentos[k].map(g=>({g:g.g,i:g.i.filter(x=>{const h=nz([x.t,x.d,x.f,x.k,g.g].join(' '));return q.every(w=>h.includes(w))})})).filter(g=>g.i.length);
+ const n={};for(const k in T)n[k]=cu(k).reduce((a,g)=>a+g.i.length,0);
+ if(q.length&&!n[v])for(const k in T)if(n[k]){v=k;break}
+ $('dt').innerHTML=Object.keys(T).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===v}">${T[k]} <span>${n[k]}</span></button>`).join('');
+ const l=cu(v);$('dl').innerHTML=l.map((g,i)=>`<details class="dg"${q.length||i===0?' open':''}><summary><h2>${esc(g.g)}</h2><span>${g.i.length}</span></summary><ul>${g.i.map(it).join('')}</ul></details>`).join('')||'<p class="empty">No encontré documentos con esa búsqueda. Prueba con una sola palabra, como despido, licencia o jornada.</p>'};
+$('dt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.k;history.replaceState(null,'','#'+v);draw()});s.addEventListener('input',draw);draw()}
 // Portada: lo último
 if($('ult')){const u=(k,x,h)=>`<li><small>${k} · ${fmt(x.f)}</small><a href="${h}">${esc(x.t)}</a></li>`;const z=l=>[...l].sort((a,b)=>b.f.localeCompare(a.f));
  $('ult').innerHTML=z(fallos).slice(0,3).map(x=>u(x.n==1?'Fallo, Corte Suprema':'Fallo, Corte de Apelaciones',x,'/fallos/')).join('');$('ulp').innerHTML=z(posts).slice(0,3).map(x=>u(x.c,x,x.u||'/publicaciones/')).join('')}
