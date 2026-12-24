@@ -8,7 +8,8 @@ MARCA='Pablo José Ulloa Farías · Abogado Laboral';U='https://pabloulloa.cl'
 # carpeta, menú, título, descripción, secciones
 P=[
 ('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Asesoría a trabajadores, sindicatos y empresas: despidos, Ley Karin, negociación colectiva y cumplimiento laboral. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','portada-accesos']),
-('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Asesoría laboral para trabajadores, sindicatos y empresas: despidos, tutela de derechos, negociación colectiva, Ley Karin y cumplimiento.',['ayuda']),
+('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Asesoría laboral para trabajadores, sindicatos y empresas: despidos, tutela de derechos, negociación colectiva, Ley Karin y compliance laboral.',['ayuda']),
+('compliance-laboral',None,'Compliance laboral para empresas y MIPYMES','Compliance laboral para empresas y MIPYMES en Chile: diagnóstico, contratos, jornada, reglamento interno, Ley Karin y qué hacer ante una fiscalización.',['compliance']),
 ('orientacion','Calculadora',None,None,None),
 ('plazos','Plazos','Plazos para demandar','Plazos generales del Código del Trabajo para reclamar un despido, una vulneración de derechos o prestaciones adeudadas.',['plazos']),
 ('documentos','Documentos','Documentos laborales','Código del Trabajo, leyes, dictámenes de la Dirección del Trabajo, Contraloría y SUSESO, poderes, declaraciones y formularios laborales para descargar.',['documentos']),
@@ -25,7 +26,7 @@ v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for d,m,t,desc,sec in P:
     if sec is None:continue
     url=f'{U}/{d}/' if d else U+'/'
-    menu=''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==d else '')+f'>{b}</a>' for a,b,*_ in P if b)
+    menu=''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==(d if d!='compliance-laboral' else 'como-ayudo') else '')+f'>{b}</a>' for a,b,*_ in P if b)
     cuerpo='\n\n'.join(L(f'secciones/{x}.html') for x in sec)
     if d:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)

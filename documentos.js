@@ -37,6 +37,7 @@ normas:[
  dt('130016','dictamen 2000-D2','07-12-2026','Multas a micro y pequeñas empresas','Con hasta 49 trabajadores, el criterio es dar primero cinco días hábiles o más para corregir, salvo riesgo inminente.'),
  dt('130015','dictamen 2000-D1','07-12-2026','Control del reposo médico','La empresa puede disponer visitas al lugar de reposo, solo para constatar si el trabajador está allí.'),
  dt('129983','dictamen 594/37','01-12-2026','Plataformas digitales','Cuándo quien trabaja en una aplicación es dependiente y cuándo es independiente.'),
+ dt('130016','dictamen 2000-D2/2026','07-12-2026','Micro y pequeña empresa: multas','Plazo para corregir, rebaja y cambio de la multa por capacitación, hasta 49 trabajadores.'),
  dt('129643','dictamen 388/32','02-09-2026','Fatiga y somnolencia','Son un riesgo laboral cuando el trabajo las produce o agrava, y el empleador debe controlarlas.'),
  dt('129410','dictamen 307/28','22-06-2026','Ingreso mínimo mensual','Montos vigentes desde la Ley 21.830 y sus efectos laborales.'),
  dt('129189','dictamen 253/21','16-04-2026','Jornada de 42 horas','Cómo se aplica la rebaja de 44 a 42 horas cuando no hay acuerdo entre las partes.'),

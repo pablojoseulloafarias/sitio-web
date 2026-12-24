@@ -15,10 +15,15 @@ s:[
  {i:'law',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
  {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}],
 e:[
- {i:'table',t:'Cumplimiento laboral',d:'Revisión de contratos, jornada, reglamento interno y cotizaciones, para corregir a tiempo y evitar multas o juicios.',l:['Contratos y anexos','Jornada de 42 horas','Reglamento interno']},
- {i:'shield',t:'Ley Karin',d:'Protocolo de prevención, procedimiento de investigación y capacitación para jefaturas y equipos.',l:['Protocolo y canal de denuncia','Investigaciones','Capacitación']},
+ {i:'table',t:'Compliance laboral',d:'Diagnóstico y plan para corregir contratos, jornada, remuneraciones y cotizaciones antes de una multa o un juicio.',l:['Diagnóstico y plan por prioridad','Reglamento interno','Seguimiento de cambios legales'],u:'/compliance-laboral/',v:'Ver cómo funciona'},
+ {i:'group',t:'Compliance para MIPYMES',d:'Lo que te exige la ley según cuántas personas trabajan contigo, sin documentos de más.',l:['Obligaciones según tu tamaño','Contratos y protocolos básicos','Plazos y rebajas de multas'],u:'/compliance-laboral/#mipymes',v:'Ver el plan para MIPYMES'},
+ {i:'shield',t:'Ley Karin',d:'Protocolo de prevención, procedimiento de investigación y capacitación para jefaturas y equipos.',l:['Protocolo y canal de denuncia','Investigaciones','Medidas de resguardo']},
+ {i:'doc',t:'Contratos y despidos',d:'Revisión antes de contratar o despedir, que es cuando todavía se puede corregir.',l:['Contratos y anexos','Causal y carta de aviso','Finiquitos']},
+ {i:'coin',t:'Capacitación',d:'Charlas y talleres para jefaturas, equipos y encargados de personas.',l:['Ley Karin','Jornada y remuneraciones','Trato y prevención de conflictos']},
  {i:'law',t:'Defensa y fiscalizaciones',d:'Representación en juicios laborales, comparendos y recursos contra multas de la Inspección del Trabajo.',l:['Contestación de demandas','Comparendos de conciliación','Reconsideración de multas']}]};
 const $=i=>document.getElementById(i);
+// /contacto/?para=empresa deja elegida la opción
+if($('ft')&&new URLSearchParams(location.search).get('para')==='empresa')$('ft').value='Empresa';
 // Menú en celular
 {const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a)})}
 // Enlaces antiguos (pabloulloa.cl/#causas) llevan a la página nueva
@@ -26,7 +31,7 @@ if(location.pathname==='/'){const v={ayuda:'como-ayudo',fallos:'fallos',causas:'
 // Cada bloque funciona solo en la página que contiene su sección
 if($('svcs')){
 const sv=$('svcs');
-const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>${s.u?`<a class="vm" href="${s.u}">${s.v}</a>`:''}</article>`).join('');
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(b.dataset.w)}));
 {const k={trabajador:'p',sindicato:'s',empresa:'e'}[new URLSearchParams(location.search).get('para')]||'p';document.querySelector(`.who button[data-w=${k}]`).click()}
 }
