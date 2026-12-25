@@ -101,7 +101,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
  const n=document.getElementById('fn').value.trim(),m=document.getElementById('fm').value.trim(),t=document.getElementById('ft').value,d=document.getElementById('fd').value;
  if(!n||!m){out.className='out on';out.textContent='Completa tu nombre y una breve descripción de lo que pasó.';return}
  const txt=`Hola Pablo, soy ${n} (${t}).${d?' Fecha: '+fmt(d)+'.':''}\n\n${m}`;
- out.className='out on';out.innerHTML=`<b>Tu mensaje está listo.</b> Cópialo y envíalo a pablo.ulloa@hotmail.es, o mándalo directo por WhatsApp.<pre>${esc(txt)}</pre><button type="button" class="btn" id="cp">Copiar mensaje</button> <a class="wa" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/56978538983?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a>`;
+ out.className='out on';out.innerHTML=`<b>Tu mensaje está listo.</b> Cópialo y envíalo a pabl.ulloa@gmail.com, o mándalo directo por WhatsApp.<pre>${esc(txt)}</pre><button type="button" class="btn" id="cp">Copiar mensaje</button> <a class="wa" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/56978538983?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a>`;
  document.getElementById('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(_){ev.target.textContent='Selecciona el texto y cópialo'}});
 });
 }
