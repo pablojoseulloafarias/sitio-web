@@ -1,6 +1,5 @@
 /* Tema: claro, directo y cercano. Vino para personas, azul para empresas, verde petróleo para sindicatos.
    Una sola familia (Schibsted Grotesk); Cormorant queda solo en el nombre, como firma. */
-:root{--azul:light-dark(#1f4e79,#2b628f);--verde:light-dark(#1f5c57,#2b716b)}
 body{font-size:17px;line-height:1.6}
 h1,h2,h3,.pag h1{letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;font-weight:700}h3{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
@@ -8,11 +7,11 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;font-weight:700}h3{font-siz
 .lead{font-size:18px}.btn{letter-spacing:0;font-size:16px}.btn.solid{background:var(--red);color:#fff;border-color:var(--red)}
 .btn:hover{text-decoration:underline;text-underline-offset:4px}
 /* Encabezado */
-.top{background:var(--bg);color:light-dark(#4f1424,#efe3e6);border-bottom:1px solid var(--line)}
+.top{background:var(--bg);color:var(--col);border-bottom:1px solid var(--line)}
 .brand .wm{font:600 19px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;border-color:var(--line)}
 .brand small{color:var(--soft);letter-spacing:.14em;font-weight:500;font-size:10px}
 .nav a{color:var(--ink);font-size:15px;border-radius:8px}.nav a:hover{background:var(--paper)}
-.nav a[aria-current=page]{box-shadow:none;background:var(--paper);color:light-dark(#7b2039,#f0b9c7);font-weight:700}
+.nav a[aria-current=page]{box-shadow:none;background:var(--paper);color:var(--col);font-weight:700}
 .nav a[href="/contacto/"]{background:var(--red);color:#fff;padding-inline:16px;font-weight:600}
 #menu{border-color:var(--line);border-radius:10px;color:var(--ink)}
 /* Portada */
@@ -40,9 +39,9 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;font-weight:700}h3{font-siz
 .fallo:first-child,.mc,.tc{border-top-width:1px;border-color:var(--line)}
 .fallo h3{font-size:22px}.tl small{letter-spacing:0;text-transform:none;font-size:14px;color:var(--soft)}
 .feat{background:var(--azul);border-bottom:0;border-radius:16px}.feat h3{letter-spacing:-.02em}.feat summary{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.post summary{color:light-dark(#7b2039,#f0a9ba)}.feat summary{color:#fff}
+.post summary{color:var(--col)}.feat summary{color:#fff}
 .deadlines{background:var(--paper);color:var(--ink)}.deadlines .lead,.dl p,.note{color:var(--soft)}.dl{border-color:var(--line)}.dl div{border-color:var(--line)}
-.dl b{color:light-dark(#7b2039,#f0a9ba);font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,3.8vw,48px)}
+.dl b{color:var(--col);font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,3.8vw,48px)}
 .deadlines .btn.solid{background:var(--red);color:#fff;border-color:var(--red)}
 .portrait img{outline:0;border-radius:18px}.gal img{border-radius:14px}.gal figcaption{border:0;padding-top:0}
 .contact{background:var(--paper);color:var(--ink)}.contact .lead{color:var(--soft);opacity:1}.mail{color:var(--ink);font-weight:700;font-size:22px;letter-spacing:-.01em}
@@ -64,15 +63,15 @@ footer .fwm{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
 .dg ul{list-style:none;margin:0 0 18px;padding:0}.dg li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:16px 0 16px 29px;border-top:1px solid var(--line)}
 .dg h3{font-size:18px;margin:0 0 2px}.dg p{margin:0;color:var(--soft);max-width:62ch}.dg small{font-size:14px;color:var(--soft)}
 .dlk{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:340px}.dlk a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;line-height:1.25;color:inherit;text-decoration:none;background:var(--card)}
-.dlk a:first-child{border-color:light-dark(#7b2039,#c9778c);color:light-dark(#7b2039,#f0b9c7)}.dlk a:hover{text-decoration:underline}
+.dlk a:first-child{border-color:var(--col);color:var(--col)}.dlk a:hover{text-decoration:underline}
 @media(max-width:700px){.dg li{grid-template-columns:1fr;padding-inline-start:0}.dlk{justify-content:flex-start;max-width:none}}
 .nav a[href="/contacto/"][aria-current=page]{background:var(--red);color:#fff}
 @media(max-width:480px){.brand .wm{font-size:15px;letter-spacing:.06em}.brand small{font-size:9px;letter-spacing:.06em;margin-top:5px}}
 .posts .chip[aria-pressed=true]{background:var(--red);color:#fff}
-.post a{color:light-dark(#7b2039,#f0a9ba);font-weight:600}.feat a{color:#fff}
-.svc svg{color:light-dark(#7b2039,#e58ba1)}
+.post a{color:var(--col);font-weight:600}.feat a{color:#fff}
+.svc svg{color:var(--col)}
 /* Compliance laboral */
-.cl{--a:light-dark(#1f4e79,#8fc0ea)}.cl .btn.solid{background:var(--azul);border-color:var(--azul);color:#fff}
+.cl{--a:var(--azul)}.cl .btn.solid{background:var(--azul);border-color:var(--azul);color:#fff}
 .cl .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.cl .wrap>div>h2{font-size:clamp(24px,2.6vw,32px);margin:52px 0 18px}
 .cl.mi{background:var(--paper)}.cl.mi h3{font-size:24px;margin:40px 0 14px}.mi+.llam{background:var(--bg)}
 .rev ul,.reg,.pas ol{list-style:none;margin:0;padding:0}
@@ -85,7 +84,7 @@ footer .fwm{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
 .tam>div>b{font-size:34px;line-height:1.1;letter-spacing:-.03em;color:var(--a)}.tam>div>span{display:block;color:var(--soft)}
 .tam p{margin:12px 0 0}.tam ul{margin:12px 0 0;padding-inline-start:20px}.tam li{margin-bottom:8px}
 .cl .fte{font-size:14px;color:var(--soft);margin-top:32px;max-width:90ch}.cl .fte a{color:inherit}
-.svc .vm{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:light-dark(#1f4e79,#8fc0ea)}
+.svc .vm{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--azul)}
 .pym a{display:block;background:var(--azul);color:#fff;border-radius:18px;padding:clamp(24px,4vw,42px);text-decoration:none}.pym b{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}.pym span{display:block;font-size:18px;max-width:60ch}.pym a:hover b{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:900px){.pas ol{grid-template-columns:1fr;gap:0}.pas li{display:grid;grid-template-columns:38px 1fr;column-gap:16px;padding:12px 0}.pas li::before{grid-row:1/3;margin:0}.tam{grid-template-columns:1fr}}
 @media(max-width:700px){.rev ul{grid-template-columns:1fr}.cl .cta .btn{flex:1 1 100%;text-align:center;justify-content:center}}
@@ -96,19 +95,3 @@ footer .fwm{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
 .dguia h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 8px}.dguia p{margin:0 0 16px;max-width:56ch}.dguia small{display:block;margin-top:12px;font-size:14.5px;color:var(--soft)}
 @media(max-width:560px){.dguia{grid-template-columns:1fr}.dgt{max-width:130px}.dguia .btn{width:100%;justify-content:center}}
 @media(min-width:561px){#dt{grid-template-columns:1fr 1.6fr .8fr}}@media(max-width:560px){#dt button:nth-child(3){grid-column:1/-1}}
-/* Portada con la pintura de Gustavo Fuentealba Andrades */
-.hero{position:relative;isolation:isolate;background:#0d1230;color:#fff;overflow:hidden;padding-top:0!important}
-.velo{position:absolute;inset:-60px;z-index:-1;background:url(/img/obra.webp) 50% 0/100% 100%;filter:blur(60px) brightness(.5) saturate(1.2);opacity:.38}
-.cuadro{display:flex;justify-content:center;margin-inline:calc(50% - 50vw)}
-.obra{position:relative;flex:none;aspect-ratio:1920/884;width:min(100%,max(780px,calc((100svh - 310px)*2.172)));max-width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 97%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 98%,#0000);mask-composite:intersect}
-.obra img,.obra canvas,.obra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.obra canvas{opacity:0;transition:opacity 1.2s}.obra canvas.ver{opacity:1}
-.hero .wrap.texto{display:block;padding-top:8px}
-.obra-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:14px;color:#e6e7ef}
-.obra-pausa{font:inherit;font-weight:500;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
-.hero h1{color:#fff;max-width:none;font-size:clamp(33px,3.5vw,46px);margin:18px 0 10px}.hero p{color:#e9eaf1;max-width:none;margin-bottom:24px}
-.hero .quien{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}.hero .quien li,.hero .quien a{height:100%}
-.hero .facts{margin-top:30px;border-color:rgba(255,255,255,.3)}.hero .facts,.hero .facts b{color:#fff}
-@media(max-width:760px){.hero .quien{grid-template-columns:1fr}.hero h1{margin-top:12px}.obra{margin-top:0}}
-@media(prefers-reduced-motion:reduce){.obra canvas{transition:none}}
-.portrait.ret img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}

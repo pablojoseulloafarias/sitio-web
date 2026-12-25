@@ -6,7 +6,7 @@
   const lienzo = caja.querySelector('canvas'), D = caja.dataset; let boton = document.querySelector('.obra-pausa');
   /* sin aceleracion grafica se muestra un video liviano de la misma animacion */
   const sinBoton = () => { if (!D.video || caja.querySelector('video')) return; const v = document.createElement('video'); Object.assign(v, {muted: true, loop: true, playsInline: true, src: D.video}); v.setAttribute('aria-hidden', 'true');
-    let va = !matchMedia('(prefers-reduced-motion:reduce)').matches; const poner = () => { if (boton) boton.textContent = va ? 'Pausar' : 'Animar'; if (va) v.play().catch(() => { va = false; if (boton) boton.textContent = 'Animar'; }); else v.pause(); };
+    let va = !matchMedia('(prefers-reduced-motion:reduce)').matches; const poner = () => { caja.parentNode.classList.toggle('quieta', !va); if (boton) boton.textContent = va ? 'Pausar' : 'Animar'; if (va) v.play().catch(() => { va = false; if (boton) boton.textContent = 'Animar'; }); else v.pause(); };
     if (boton) { const b = boton.cloneNode(true); boton.replaceWith(b); b.addEventListener('click', () => { va = !va; poner(); }); boton = b; }
     caja.append(v); poner(); };
   const gl = lienzo.getContext('webgl', {alpha: false, antialias: false, preserveDrawingBuffer: !!window.GRABAR});
@@ -112,7 +112,7 @@ k+=vec3(.16,.10,.02)*texture2D(C,v).b*(.5+.5*sin(t*T/6.))*.6;gl_FragColor=vec4(k
     if (d >= 30) { reloj = (reloj + Math.min(d, 100) / 1000) % 12; antes = ahora; pintar(reloj);
       suma += d; if (++cuenta === 40) { if (suma / 40 > 52 && carga > .6) carga *= .85; suma = cuenta = 0; } } cuadro = requestAnimationFrame(paso); };
   const seguir = () => { if (listo && !cuadro && !window.GRABAR) { antes = performance.now(); cuadro = requestAnimationFrame(paso); } };
-  const rotulo = () => { if (boton) boton.textContent = activo ? 'Pausar' : 'Animar'; };
+  const rotulo = () => { caja.parentNode.classList.toggle('quieta', !activo); if (boton) boton.textContent = activo ? 'Pausar' : 'Animar'; };
   boton && boton.addEventListener('click', () => { activo = !activo; rotulo(); seguir(); }); rotulo();
   Promise.all([cargar(D.obra, 0), cargar(D.flujo, 1), cargar(D.zonas, 2), cargar(D.capa, 3), cargar(D.cielo, 4)]).then(() => {
     listo = true; medir(); pintar(0); lienzo.classList.add('ver'); window.pintarObra = pintar;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arma el sitio: python3 _src/construir.py
 Edita los textos en _src/secciones/ y vuelve a ejecutar. No edites los index.html a mano."""
-import re,html,hashlib,datetime
+import re,html,hashlib,datetime,json
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent;S=R/'_src';L=lambda p:(S/p).read_text().strip()
 MARCA='Pablo José Ulloa Farías · Abogado Laboral';U='https://pabloulloa.cl'
@@ -20,20 +20,31 @@ P=[
 ('sobre-mi','Sobre mí','Sobre mí','Trayectoria, formación y roles directivos de Pablo José Ulloa Farías, abogado laboral en Concepción.',['sobre','trayectoria']),
 ('contacto','Contacto','Contacto','Escríbele a Pablo Ulloa, abogado laboral en Concepción, con atención en todo Chile. Teléfono, WhatsApp y correo.',['contacto']),
 ]
-(R/'estilos.css').write_text(L('estilos-base.css')+'\n'+L('estilos-paginas.css')+'\n'+L('estilos-tema.css')+'\n')
-(R/'sitio.js').write_text(L('sitio.js')+'\n')
+# Dibujos de la app: {{dib:nombre}} en los textos, ic[nombre] en sitio.js
+D=json.loads(L('dibujos.json'))
+dib=lambda t:re.sub(r'\{\{dib:(\w+)\}\}',lambda m:f'<svg class="dib" viewBox="0 0 64 64" aria-hidden="true">{D[m[1]]}</svg>',t)
+(R/'estilos.css').write_text('\n'.join(L(f'estilos-{x}.css') for x in ('fondo','base','paginas','tema','portada'))+'\n')
+# La calculadora y las columnas traen su propio estilo; aparte.css les pone la misma paleta y el mismo fondo
+(R/'aparte.css').write_text(L('estilos-fondo.css')+'\n'+L('estilos-aparte.css')+'\n')
+js=L('sitio.js');usa=sorted(set(re.findall(r"\{i:'(\w+)'",js)))
+(R/'sitio.js').write_text(js.replace('/*DIBUJOS*/{}',json.dumps({k:D[k] for k in usa},ensure_ascii=False))+'\n')
+MAS=('precedentes','fallos','publicaciones','medios')
 v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for d,m,t,desc,sec in P:
     if sec is None:continue
     url=f'{U}/{d}/' if d else U+'/'
-    menu=''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==(d if d!='compliance-laboral' else 'como-ayudo') else '')+f'>{b}</a>' for a,b,*_ in P if b)
-    cuerpo='\n\n'.join(L(f'secciones/{x}.html') for x in sec)
+    act=d if d!='compliance-laboral' else 'como-ayudo'
+    enl=lambda q:''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==act else '')+f'>{b}</a>' for a,b,*_ in P if b and q(a))
+    todos=enl(lambda a:True)
+    menu=enl(lambda a:a not in MAS and a!='contacto')+f'<div class="nav-g"><button type="button" id="mas" aria-expanded="false" aria-controls="masg"{" class=act" if act in MAS else ""}>Fallos y columnas</button><div id="masg">{enl(lambda a:a in MAS)}</div></div>'+enl(lambda a:a=='contacto')
+    cuerpo='\n\n'.join(dib(L(f'secciones/{x}.html')) for x in sec)
     if d:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
-        if d!='contacto':cuerpo+='\n\n'+L('secciones/llamado.html')
+        if d!='contacto':cuerpo+='\n\n'+dib(L('secciones/llamado.html'))
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
     js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+(['portada.js'] if not d else [])+['sitio.js']
     e=html.escape
+    cinta=f'\n<div class="cinta" style="--c:url(/img/cinta-{d}.webp)" aria-hidden="true"></div>' if d else ''
     pag=f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -55,12 +66,12 @@ for d,m,t,desc,sec in P:
 <link rel="stylesheet" href="{v('estilos.css')}">
 {L('datos.html') if not d else ''}
 </head>
-<body>
-{L('cabecera.html').replace('{{menu}}',menu)}
+<body{' data-c="e"' if d=='compliance-laboral' else ''}>
+{L('cabecera.html').replace('{{menu}}',menu)}{cinta}
 <main{' class="pag"' if d else ''}>
 {cuerpo}
 </main>
-{L('pie.html')}
+{L('pie.html').replace('{{menu}}',todos)}
 {chr(10).join(f'<script src="{v(x)}"></script>' for x in js)}
 </body>
 </html>

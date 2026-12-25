@@ -1,0 +1,24 @@
+/* Paleta Pantone TCX, sello de agua y dibujos: los mismos de la app y del panel. Siempre claro.
+   Fondo Cloud Dancer 11-4201. Personas: Anemone 19-2033 y Sea Pink 15-1912. Empresas: Classic Blue 19-4052 y Cerulean 15-4020.
+   Sindicatos: Ultramarine Green 18-5338 y Neptune Green 14-6017. Los tonos --i3 son versiones aclaradas. */
+@font-face{font-family:"Schibsted Grotesk";src:url(/c/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fuentes/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--bg:#f0eee9;--card:#fff;--paper:#e8e6e1;--ink:#2c313d;--soft:#545966;--line:#d9d7d3;--ok:#006b54;
+--vino:#842c48;--azul:#0f4c81;--verde:#006b54;
+--trazos:url(/img/trazos.svg)}
+:root,[data-c=p]{--col:#842c48;--i1:#842c48;--i2:#de98ab;--i3:#f8e0e7}
+[data-c=e]{--col:#0f4c81;--i1:#0f4c81;--i2:#9bb7d4;--i3:#e0eaf2}
+[data-c=s]{--col:#006b54;--i1:#006b54;--i2:#7fbb9e;--i3:#dcebe3}
+:root,[data-c]{--red:var(--col);--deep:var(--col);--redink:#fff;--cream:#fff;--gold:var(--i2);--steel:var(--col);--wine:var(--col)}
+body{position:relative}
+/* Sello de agua: pinceladas en remolino (img/trazos.svg, hecho con herramientas/trazos.py), mas tenues al centro, donde se lee */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--col);opacity:.105;-webkit-mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);-webkit-mask-composite:source-in;mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);mask-composite:intersect}
+@media(max-width:760px){body::before{opacity:.08;-webkit-mask:var(--trazos) 88% 50%/auto 100% no-repeat;mask:var(--trazos) 88% 50%/auto 100% no-repeat}}
+@media print{body::before,.cinta{display:none}}
+/* Franja con un detalle del cuadro, distinto en cada seccion */
+.cinta{position:relative;height:clamp(38px,4vw,68px);overflow:hidden;background:#1d2550}
+.cinta::before{content:"";position:absolute;inset:0 -12% 0 0;background:var(--c) 0 50%/cover;animation:cinta 80s ease-in-out infinite alternate}
+@keyframes cinta{to{transform:translateX(-10.7%)}}
+@media(prefers-reduced-motion:reduce){.cinta::before{animation:none}}
+.dib{display:block;width:100%;height:100%}.dib .a{fill:var(--i1)}.dib .m{fill:var(--i2)}.dib .w{fill:#fff;max-width:none;margin:0;padding:0}.dib .g{fill:#d79b77}.dib .h{fill:#3a2a26}.dib :is(.k,.n,.z,.t,.r){fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dib .k{stroke:#2b1d1a}.dib .n{stroke:#fff}.dib .z{stroke:var(--i1);stroke-width:4}.dib .t{stroke:var(--i1);opacity:.75}.dib .r{stroke:var(--i1)}
+.ico{display:block;flex:none;width:68px;height:68px;padding:9px;border-radius:20px;background:var(--i3)}
