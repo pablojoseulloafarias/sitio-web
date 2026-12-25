@@ -3,8 +3,12 @@
    y giran en cada estrella. El cuadro se ve siempre completo y la firma queda quieta. */
 (() => {
   const caja = document.querySelector('.obra'); if (!caja) return;
-  const lienzo = caja.querySelector('canvas'), boton = document.querySelector('.obra-pausa'), D = caja.dataset;
-  const sinBoton = () => { if (boton) boton.hidden = true; };
+  const lienzo = caja.querySelector('canvas'), D = caja.dataset; let boton = document.querySelector('.obra-pausa');
+  /* sin aceleracion grafica se muestra un video liviano de la misma animacion */
+  const sinBoton = () => { if (!D.video || caja.querySelector('video')) return; const v = document.createElement('video'); Object.assign(v, {muted: true, loop: true, playsInline: true, src: D.video}); v.setAttribute('aria-hidden', 'true');
+    let va = !matchMedia('(prefers-reduced-motion:reduce)').matches; const poner = () => { if (boton) boton.textContent = va ? 'Pausar' : 'Animar'; if (va) v.play().catch(() => { va = false; if (boton) boton.textContent = 'Animar'; }); else v.pause(); };
+    if (boton) { const b = boton.cloneNode(true); boton.replaceWith(b); b.addEventListener('click', () => { va = !va; poner(); }); boton = b; }
+    caja.append(v); poner(); };
   const gl = lienzo.getContext('webgl', {alpha: false, antialias: false, preserveDrawingBuffer: !!window.GRABAR});
   if (!gl || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 2) return sinBoton();
 
