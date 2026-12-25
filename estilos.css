@@ -266,3 +266,19 @@ footer .fwm{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
 .dguia h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 8px}.dguia p{margin:0 0 16px;max-width:56ch}.dguia small{display:block;margin-top:12px;font-size:14.5px;color:var(--soft)}
 @media(max-width:560px){.dguia{grid-template-columns:1fr}.dgt{max-width:130px}.dguia .btn{width:100%;justify-content:center}}
 @media(min-width:561px){#dt{grid-template-columns:1fr 1.6fr .8fr}}@media(max-width:560px){#dt button:nth-child(3){grid-column:1/-1}}
+/* Portada con la pintura de Gustavo Fuentealba Andrades */
+.hero{position:relative;isolation:isolate;background:#0d1230;color:#fff;overflow:hidden;padding-top:0!important}
+.velo{position:absolute;inset:-60px;z-index:-1;background:url(/img/obra.webp) 50% 0/100% 100%;filter:blur(60px) brightness(.5) saturate(1.2);opacity:.38}
+.cuadro{display:flex;justify-content:center;margin-inline:calc(50% - 50vw)}
+.obra{position:relative;flex:none;aspect-ratio:1920/884;width:min(100%,max(780px,calc((100svh - 310px)*2.172)));max-width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 97%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 98%,#0000);mask-composite:intersect}
+.obra img,.obra canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.obra canvas{opacity:0;transition:opacity 1.2s}.obra canvas.ver{opacity:1}
+.hero .wrap.texto{display:block;padding-top:8px}
+.obra-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:14px;color:#e6e7ef}
+.obra-pausa{font:inherit;font-weight:500;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.hero h1{color:#fff;max-width:none;font-size:clamp(33px,3.5vw,46px);margin:18px 0 10px}.hero p{color:#e9eaf1;max-width:none;margin-bottom:24px}
+.hero .quien{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}.hero .quien li,.hero .quien a{height:100%}
+.hero .facts{margin-top:30px;border-color:rgba(255,255,255,.3)}.hero .facts,.hero .facts b{color:#fff}
+@media(max-width:760px){.hero .quien{grid-template-columns:1fr}.hero h1{margin-top:12px}.obra{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.obra canvas{transition:none}}
+.portrait.ret img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
