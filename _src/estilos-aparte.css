@@ -23,4 +23,5 @@ input:not([type=checkbox]),select{border:2px solid #8f93a0;border-radius:14px;mi
 .dek,.dek em{font-style:normal}.author{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
 th{background:var(--col);color:#fff}td{background:var(--card)}.closing{background:var(--i3);border:0;border-radius:20px}
 blockquote{border-color:var(--i2)}.foot{background:var(--col);color:#fff}.foot a{color:#fff}
+.credito{max-width:1080px;margin:0 auto;padding:0 max(18px,4vw) 26px;font-size:14px;color:var(--soft)}
 }

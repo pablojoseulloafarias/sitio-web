@@ -44,6 +44,7 @@ for d,m,t,desc,sec in P:
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
     js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+(['portada.js'] if not d else [])+['sitio.js']
     e=html.escape
+    cinta=f'\n<div class="cinta" style="--c:url(/img/cinta-{d}.webp)" aria-hidden="true"></div>' if d else ''
     pag=f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -66,7 +67,7 @@ for d,m,t,desc,sec in P:
 {L('datos.html') if not d else ''}
 </head>
 <body{' data-c="e"' if d=='compliance-laboral' else ''}>
-{L('cabecera.html').replace('{{menu}}',menu)}
+{L('cabecera.html').replace('{{menu}}',menu)}{cinta}
 <main{' class="pag"' if d else ''}>
 {cuerpo}
 </main>

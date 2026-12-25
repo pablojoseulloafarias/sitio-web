@@ -26,15 +26,18 @@ a:not([class]):hover{text-underline-offset:4px}
 .nav a{display:flex;align-items:center;min-height:54px;padding:8px 14px;background:var(--bg);border-radius:14px;font-size:17px}.nav a[href="/contacto/"]{grid-column:1/-1;justify-content:center;margin:0}}
 @media(max-width:480px){.brand{gap:10px}.brand .mark{width:36px;height:36px}.brand .wm{font-size:16px;letter-spacing:.05em;padding-inline-start:10px}}
 /* Portada: la pintura como un cuadro colgado, y debajo una sola pregunta */
-.hero{padding-block:clamp(0px,1.5vw,20px) 20px!important}
-.cuadro{display:flex;justify-content:center}
-.obra{position:relative;flex:none;aspect-ratio:1920/884;width:min(100%,max(700px,calc((100svh - 432px)*2.172)));max-width:1160px;border-radius:22px;overflow:hidden;background:#1d2550}
+.hero{padding-block:0 20px!important}
+/* La franja va de borde a borde; como el cuadro es mas alto, la vista lo recorre despacio de la luna al agua */
+.cuadro{--alto:min(100vw*884/1920,max(300px,58svh));position:relative;height:var(--alto);margin-inline:calc(50% - 50vw);overflow:hidden;background:#1d2550}
+.obra{position:relative;aspect-ratio:1920/884;width:100%;animation:recorrido 48s ease-in-out infinite alternate}.quieta .obra{animation-play-state:paused}
+@keyframes recorrido{0%,8%{transform:none}92%,to{transform:translateY(calc(var(--alto) - 100%))}}
+@media(prefers-reduced-motion:reduce){.obra{animation:none}}
 .obra img,.obra canvas,.obra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .obra canvas{opacity:0;transition:opacity 1.2s}.obra canvas.ver{opacity:1}
 .hero .wrap.texto{display:block}
-.obra-pie{display:flex;justify-content:center;align-items:center;gap:4px 14px;font-size:15px;color:var(--soft)}
-.obra-pausa{font:inherit;font-weight:700;min-height:44px;padding:0 6px;border:0;background:none;color:var(--col);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:10px auto 8px;max-width:none;text-align:center;color:var(--ink)}
+.obra-pie{position:absolute;inset:auto max(4vw,14px) 14px auto;display:flex;align-items:center;gap:2px 12px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.93);font-size:15px;color:var(--ink)}
+.obra-pausa{font:inherit;font-weight:700;min-height:44px;padding:0 2px;border:0;background:none;color:var(--col);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:26px auto 8px;max-width:none;text-align:center;color:var(--ink)}
 .hero p{font-size:clamp(18px,1.5vw,20px);max-width:none;margin:0 auto 24px;text-align:center;text-wrap:balance}
 .quien,.puertas{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:none}.quien{grid-template-columns:repeat(3,minmax(0,1fr))}.puertas{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
 .quien a,.puertas a,.pym a{display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
@@ -47,7 +50,7 @@ a:not([class]):hover{text-underline-offset:4px}
 .ug{gap:18px}.ug>div{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column}.ug h2{font-size:26px}.ul{margin:6px 0 0}.ul a{display:block;line-height:1.35}.ul a:hover{color:var(--col)}.ul small,.fallo .k,.k,.mc small,.fte,.case .meta{font-size:15px}.ug .mas{margin:auto 0 0;padding-top:14px}
 .ul li:first-child{border-top:0}
 @media(max-width:860px){.quien{grid-template-columns:1fr;gap:12px}.puertas{grid-template-columns:1fr;gap:12px}.quien a,.puertas a{padding:12px 14px}.facts{grid-template-columns:repeat(2,auto);gap:14px 40px}}
-@media(max-width:760px){.hero{padding-top:0!important}.cuadro{margin-inline:calc(50% - 50vw)}.obra{width:100%;border-radius:0}.obra-pie{justify-content:space-between}.hero h1,.hero p{text-align:start;margin-inline:0;text-wrap:wrap}.hero p{margin-bottom:18px}}
+@media(max-width:760px){.cuadro{height:auto;overflow:visible;background:none}.obra{animation:none}.obra-pie{position:static;background:none;justify-content:space-between;padding:0 max(5vw,16px);color:var(--soft)}.hero h1{margin-top:8px}.hero h1,.hero p{text-align:start;margin-inline:0;text-wrap:wrap}.hero p{margin-bottom:18px}}
 /* Cómo ayudo */
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
 .who button,.who button[data-w]{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;font-weight:700;text-align:start}
@@ -82,7 +85,7 @@ form{border:2px solid var(--line);border-radius:24px}label{font-size:17px}.mail{
 /* Cierre de cada página y pie */
 .llam{border:0;padding-block:0 clamp(32px,4vw,56px)}.llam .wrap{justify-content:flex-start;gap:16px 18px;padding:20px 22px;border-radius:24px;background:var(--i3);border:2px solid var(--i2)}.llam .ico{background:#fff}.llam p{font-size:24px;line-height:1.2}.llam small{font-size:16px;color:var(--soft)}.llam .row{margin-inline-start:auto}
 @media(max-width:700px){.llam .wrap>div:not(.row){flex:1 1 0}.llam .row{width:100%}.llam .row>*{flex:1 1 100%}}
-footer{position:relative;background:var(--col);color:#fff;border:0;font-size:15px}footer::before{content:"";position:absolute;inset:0;background:#fff;opacity:.09;-webkit-mask:var(--ondas);mask:var(--ondas)}
+footer{position:relative;background:var(--col);color:#fff;border:0;font-size:15px}footer::before{content:"";position:absolute;inset:0;background:#fff;opacity:.13;-webkit-mask:var(--trazos) 50% 60%/cover;mask:var(--trazos) 50% 60%/cover}
 footer .wrap{position:relative;max-width:1160px;padding:28px 0;gap:20px 28px}@media(max-width:1240px){footer .wrap{padding-inline:max(5vw,16px)}}
 .fnav{display:flex;flex-wrap:wrap;gap:0 22px;flex:1 1 100%;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.3)}.fnav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;display:inline-flex;align-items:center;min-height:44px}.fnav a:hover,.fnav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 footer .fwm{color:#fff;font-weight:600;font-size:19px}footer .soc a{border-color:rgba(255,255,255,.5);color:#fff;width:44px;height:44px}footer .soc a:hover{background:#fff;color:var(--col)}

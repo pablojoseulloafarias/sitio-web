@@ -15,7 +15,7 @@ Sitio de pabloulloa.cl. Las páginas se arman con `python3 _src/construir.py`.
 
 ## Apariencia
 
-- `_src/estilos-fondo.css`: paleta Pantone, sello de agua y recuadro de los dibujos. Es la misma de la app y del panel.
+- `_src/estilos-fondo.css`: paleta Pantone, sello de agua (`img/trazos.svg`), franjas (`img/cinta-*.webp`) y recuadro de los dibujos. Es la misma de la app y del panel.
 - `_src/estilos-portada.css`: forma de tarjetas, botones, menú y portada.
 - `_src/estilos-aparte.css`: lo mismo para la calculadora y las columnas, que traen su propio estilo. `construir.py` genera `aparte.css`.
 - `_src/dibujos.json`: dibujos de la app. En un texto se usan con `{{dib:calcular}}`.
