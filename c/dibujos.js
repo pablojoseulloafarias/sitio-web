@@ -1,0 +1,87 @@
+// Dibujos propios de la app. Clases: a = color del perfil, m = tono medio, w = blanco, k = trazo, n = trazo blanco, z = trazo grueso, g = piel, h = pelo.
+const DIB=(()=>{
+const hoja=(x='',c='w')=>`<path class="${c}" d="M15 7h24l11 11v37a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/><path class="m" d="M39 7v11h11z"/>${x}`;
+const lin=(...y)=>y.map(v=>`<path class="t" d="M20 ${v}h${v%2?16:22}"/>`).join('');
+const cal=x=>`<rect class="w" x="9" y="13" width="46" height="43" rx="6"/><path class="a" d="M15 13h34a6 6 0 0 1 6 6v7H9v-7a6 6 0 0 1 6-6z"/><path class="z" d="M21 8v9M43 8v9"/>${x}`;
+const pun=[[18,33],[28,33],[38,33],[18,41],[28,41],[38,41],[18,49]].map(p=>`<rect class="m" x="${p[0]}" y="${p[1]}" width="6" height="5" rx="1.500"/>`).join('');
+const per=(x,y,c='a',e='')=>`<path class="${c}" d="M${x-12} ${y+27}c0-10 5-15 12-15s12 5 12 15z"/><circle class="g" cx="${x}" cy="${y+3}" r="8.500"/><path class="h" d="M${x-9} ${y+3}c0-7 4-10 9-10s9 3 9 10c-4-1-6-3-8-5-2 3-5 5-10 5z"/>${e}`;
+const col=x=>`<path class="a" d="M32 7 57 22H7z"/><path class="w" d="M12 25h8v22h-8zM28 25h8v22h-8zM44 25h8v22h-8z"/><path class="m" d="M8 47h48v5H8z"/><path class="a" d="M5 52h54v6H5z"/>${x||''}`;
+const mon=(x,y,r)=>`<circle class="a" cx="${x}" cy="${y}" r="${r}"/><circle class="m" cx="${x}" cy="${y}" r="${r-3}"/><path class="k" d="M${x+2.500} ${y-3}c-4-2-6 2-2.500 3s2 5-2.500 3M${x} ${y-6}v12"/>`;
+const ok='<circle class="a" cx="48" cy="48" r="11"/><path class="n" d="m43 48 3.500 3.500L53 45"/>',no='<circle class="a" cx="48" cy="48" r="11"/><path class="n" d="m44 44 8 8M52 44l-8 8"/>';
+const esc='<path class="a" d="M32 6 11 14v16c0 14 9 23 21 28 12-5 21-14 21-28V14z"/><path class="m" d="M32 12 17 18v12c0 11 6 17 15 21z"/>';
+const glo=(x,y,w,h,c)=>`<path class="${c}" d="M${x+6} ${y}h${w-12}a6 6 0 0 1 6 6v${h-12}a6 6 0 0 1-6 6h-${w-22}l-9 9v-9a7 7 0 0 1-7-6v-${h-12}a6 6 0 0 1 6-6z"/>`;
+return{
+despido:'<path class="m" d="M21 31c-9-2-11-10-10-16 8 1 12 6 12 14zM25 30c-1-9 4-14 11-15 1 8-3 14-9 15z"/><path class="t" d="M23 33V22"/><rect class="w" x="37" y="12" width="15" height="22" rx="2"/><path class="t" d="M41 18h7M41 23h7"/><path class="a" d="M10 34h44v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path class="m" d="M6 30h52v9H6z"/><rect class="w" x="25" y="45" width="14" height="4.500" rx="2"/>',
+deuda:`<rect class="a" x="6" y="14" width="46" height="27" rx="4"/><rect class="m" x="10" y="18" width="38" height="19" rx="2"/><circle class="w" cx="29" cy="27.500" r="6.500"/><path class="k" d="M31.500 25c-4-2-6 2-2.500 3s2 4-2.500 2.500"/>${mon(45,45,12)}`,
+acoso:`${per(18,31)}<path class="k" d="M14.500 40q3.500-3 7 0"/><path class="m" d="M30 6h25a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H42l-10 9 2-9h-4a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><path class="r" d="M42.500 11v12"/><circle class="a" cx="42.500" cy="28.500" r="2.600"/>`,
+renuncia:'<path class="a" d="M10 6h30v52H10z"/><path class="w" d="M14 10h22v48H14z"/><path class="m" d="M14 10 28 16v42H14z"/><circle class="a" cx="24.500" cy="36" r="2"/><path class="z" d="M35 34h20M47 25l9 9-9 9"/>',
+finiquito:hoja(`${lin(24,31)}<path class="k" d="M19 48c4-8 6-8 6-2s3 1 6-1"/><path class="a" d="m36 49 2-8 17-17 6 6-17 17z"/><path class="m" d="m51 28 4-4 6 6-4 4z"/>`),
+duda:`${glo(6,9,52,38,'a')}<path class="n" style="stroke-width:4" d="M26 23c0-8 13-8 12 0 0 5-6 5-6 9"/><circle class="w" cx="32" cy="38.500" r="2.500"/>`,
+trabaja:'<path class="m" d="M12 58c1-11 9-15 20-15s19 4 20 15z"/><path class="g" d="M19 30c0 10 5 16 13 16s13-6 13-16z"/><path class="a" d="M16 28C16 16 23 9 32 9s16 7 16 19z"/><path class="m" d="M28 7h8v20h-8z"/><rect class="a" x="11" y="26" width="42" height="6" rx="3"/><path class="k" d="M26 37v.1M38 37v.1M28 41q4 3 8 0"/>',
+fuera:'<path class="a" d="M14 6h30v52H14z"/><path class="m" d="M18 10h22v48H18z"/><circle class="a" cx="35" cy="35" r="2.300"/>'+no,
+privado:'<path class="m" d="M10 26h44v32H10z"/><path class="w" d="M15 36h14v13H15zM36 36h12v22H36z"/><path class="a" d="M12 10h40l6 15a6.500 6.500 0 0 1-13 0 6.500 6.500 0 0 1-13 0 6.500 6.500 0 0 1-13 0 6.500 6.500 0 0 1-13 0z"/><path class="w" d="M26 10h6v15a6.500 6.500 0 0 1-13 0zM38 10h7l0 15a6.500 6.500 0 0 1-0 0z" opacity=".35"/>',
+publico:col(),
+indefinido:hoja(`${lin(24)}<path class="r" style="stroke-width:3.500" d="M31 38c-4-6-12-6-12 0s8 6 12 0 12-6 12 0-8 6-12 0z"/>`),
+fijo:cal(`${pun}<path class="r" d="m37 47 4 4 8-9"/>`),
+obra:'<path class="a" d="M14 10h7v48h-7z"/><path class="a" d="M6 14h50v6H6z"/><path class="t" d="M17 6 52 14M17 6 8 14M48 20v13"/><path class="m" d="M39 33h18v12H39z"/><path class="m" d="M8 53h20v5H8z"/><path class="w" d="M7 20h8v8H7z"/>',
+casa:'<path class="m" d="M13 28h38v29H13z"/><path class="a" d="M32 7 59 31l-5 5L32 17 10 36l-5-5z"/><path class="w" d="M27 40h10v17H27z"/><path class="a" d="M44 10h6v11l-6-5z"/>',
+honorarios:'<path class="w" d="M13 6h38v52l-6.300-4-6.300 4-6.400-4-6.400 4-6.300-4-6.300 4z"/><path class="a" d="M13 6h38v11H13z"/><path class="t" d="M20 25h24M20 32h16"/><path class="r" d="M36 42h8"/>',
+planta:`${per(32,14)}<rect class="w" x="37" y="36" width="19" height="20" rx="3"/><path class="t" d="M42 43h9M42 49h9"/>`,
+contrata:`${per(27,14)}${ok}`,
+sin:hoja(`${lin(26,33,40)}${no}`),
+nose:'<circle class="a" cx="32" cy="32" r="25"/><path class="n" style="stroke-width:5" d="M25 26c0-9 15-9 14 0 0 6-7 6-7 11"/><circle class="w" cx="32" cy="45" r="3"/>',
+calendario:cal(pun),
+inicio:cal(`${pun}<circle class="a" cx="21" cy="35.500" r="7"/><path class="n" d="m18 35.500 2.300 2.300 4-4.300"/>`),
+termino:cal(`${pun}<circle class="a" cx="41" cy="45" r="8"/><path class="n" d="m38 42 6 6M44 42l-6 6"/>`),
+reloj:'<circle class="a" cx="32" cy="32" r="25"/><circle class="w" cx="32" cy="32" r="19"/><path class="r" d="M32 20v12l8 6"/>',
+vacas:'<circle class="m" cx="47" cy="16" r="8"/><path class="w" d="M6 58c5-10 47-10 52 0z"/><path class="t" style="stroke-width:3" d="M29 24 33 54"/><path class="a" d="M8 34C9 20 18 13 28 12c11 0 20 7 24 19-5-3-9-3-12 1-4-4-9-3-12 1-5-4-9-3-12 2-3-2-5-3-8-1z"/>',
+cotiz:`<path class="a" d="M8 34c0-12 9-19 22-19 6 0 10 1 13 4l8-4v10c2 2 3 4 4 6h4v11h-5c-2 3-4 5-7 7v8h-8v-5H25v5h-8v-8c-6-4-9-9-9-15z"/><path class="m" d="M22 21c5-2 10-2 15 0l-1 4c-4-1-9-1-13 0z"/><circle class="w" cx="45" cy="29" r="2.200"/>`,
+bonos:'<path class="m" d="M10 28h44v30H10z"/><path class="a" d="M7 20h50v11H7z"/><path class="w" d="M28 20h8v38h-8z"/><path class="r" d="M32 19c-14 0-14-13-6-12 4 1 6 7 6 12zM32 19c14 0 14-13 6-12-4 1-6 7-6 12z"/>',
+mas:'<circle class="a" cx="32" cy="32" r="25"/><path class="n" style="stroke-width:6" d="M32 20v24M20 32h24"/>',
+carta:'<rect class="w" x="7" y="15" width="50" height="35" rx="4"/><path class="m" d="M8 18 32 38l24-20v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path class="a" d="M10 15h44a3 3 0 0 1 2 5L32 38 8 20a3 3 0 0 1 2-5z"/>',
+baja:'<path class="w" d="M8 8h48v48H8z"/><path class="m" d="M14 34h8v18h-8zM27 26h8v26h-8zM40 40h8v12h-8z"/><path class="r" d="m13 18 13 5 9-3 14 13M49 24v9h-9"/>',
+grave:'<path class="a" d="M32 6 60 56H4z"/><path class="w" d="M32 15 52 51H12z"/><path class="r" style="stroke-width:5" d="M32 27v11"/><circle class="a" cx="32" cy="45" r="3"/>',
+silla:'<path class="m" d="M20 8h24a4 4 0 0 1 4 4v22H16V12a4 4 0 0 1 4-4z"/><rect class="a" x="12" y="34" width="40" height="8" rx="4"/><path class="z" d="M32 42v9M20 57l12-6 12 6"/>',
+palabra:`${per(18,31)}${glo(29,8,30,22,'m')}<path class="t" d="M36 16h16M36 22h10"/>`,
+acuerdo:'<path class="m" d="M4 22h15l12 6-9 15H4z"/><path class="a" d="M60 22H45L31 28l-9 9c3 4 6 3 9 0l4-2 11 10h14z"/><path class="t" d="M34 36l9 9M30 39l8 8"/>',
+aviso:`${cal('')}<path class="n" d="M12 20h.1"/><path class="r" d="M20 40h20M33 33l8 7-8 7"/>`,
+escudo:esc+'<path class="n" style="stroke-width:4.500" d="m23 31 7 7 12-13"/>',
+nofuero:'<path class="m" d="M32 6 11 14v16c0 14 9 23 21 28 12-5 21-14 21-28V14z"/><path class="w" d="M32 13 17 19v11c0 11 6 17 15 21 9-4 15-10 15-21V19z"/><path class="t" style="stroke-width:4.500" d="M23 32h18"/>',
+maternal:'<path class="a" d="M24 26c-8 4-9 16-8 32h26c8-5 9-17 1-22-4-3-5-6-7-10z"/><circle class="g" cx="30" cy="15" r="9"/><path class="h" d="M20 17c-1-10 5-13 11-13 7 0 10 6 9 11-5 0-8-2-10-5-2 4-5 6-7 7l-1 12c-5-1-7-6-2-12z"/><path class="w" d="M39 41c3-4 8-1 6 3-1 2-4 4-6 5-2-1-5-3-6-5-2-4 3-7 6-3z"/>',
+padre:`${per(24,10)}<path class="a" d="M12 37h24v21H12z"/><ellipse class="m" cx="38" cy="45" rx="16" ry="9"/><circle class="g" cx="47" cy="41" r="6"/><path class="k" d="M45 41v.1M49 41v.1"/>`,
+adopcion:`${per(20,12)}<path class="a" d="M8 39h24v19H8z"/>${per(45,29,'m')}<path class="r" d="M30 46h6"/>`,
+sindical:`<path class="a" d="M10 25h13L47 11v40L23 37H10z"/><path class="m" d="M10 25h9v12h-9z"/><path class="a" d="M17 37h9l4 18h-9z"/><path class="r" d="M52 22l6-4M53 31h7M52 40l6 4"/>`,
+candidato:'<path class="w" d="M22 6h20v26H22z"/><path class="r" d="m27 17 4 4 7-8"/><path class="m" d="M8 26h48v32H8z"/><path class="a" d="M6 24h52v9H6z"/><rect class="w" x="19" y="26.500" width="26" height="3.500" rx="1.700"/>',
+constitucion:`${per(14,16,'m')}${per(50,16,'m')}<path class="m" d="M2 43h24v13H2zM38 43h24v13H38z"/>${per(32,20)}<path class="a" d="M20 47h24v11H20z"/>`,
+negociacion:`${glo(4,7,34,24,'a')}<path class="n" d="M12 16h18M12 23h11"/><path class="m" d="M32 27h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6v8l-9-8H32a6 6 0 0 1-6-6V33a6 6 0 0 1 6-6z"/><path class="t" d="M34 36h18M34 43h11"/>`,
+comite:'<path class="m" d="M8 40C8 22 18 13 32 13s24 9 24 27z"/><path class="a" d="M26 10h12v28H26z"/><rect class="a" x="4" y="38" width="56" height="9" rx="4.500"/>',
+duelo:'<path class="t" style="stroke-width:3" d="M32 32v26M32 48c-7 0-10-4-11-8M32 52c6 0 9-3 10-7"/><circle class="a" cx="32" cy="12" r="7"/><circle class="a" cx="22" cy="19" r="7"/><circle class="a" cx="42" cy="19" r="7"/><circle class="a" cx="26" cy="30" r="7"/><circle class="a" cx="38" cy="30" r="7"/><circle class="w" cx="32" cy="22" r="5"/>',
+multa:hoja(`${lin(25)}<path class="r" style="stroke-width:5" d="M31 32v10"/><circle class="a" cx="31" cy="49" r="3"/>`),
+demanda:'<path class="z" d="M32 9v46M20 57h24M10 17h44"/><path class="m" d="M3 38 12 18l9 20zM43 38l9-20 9 20z"/><path class="a" d="M2 37h20c0 6-4 9-10 9S2 43 2 37zM42 37h20c0 6-4 9-10 9s-10-3-10-9z"/><circle class="a" cx="32" cy="9" r="4"/>',
+juez:col(),
+ley:hoja('<path class="r" d="m18 27 3 3 5-6M18 38l3 3 5-6M18 49l3 3 5-6"/><path class="t" d="M31 28h12M31 39h12M31 50h12"/>'),
+calcular:'<rect class="a" x="12" y="6" width="40" height="52" rx="6"/><rect class="w" x="18" y="12" width="28" height="11" rx="2"/><path class="m" d="M18 29h7v7h-7zM28.500 29h7v7h-7zM39 29h7v7h-7zM18 40h7v12h-7zM28.500 40h7v12h-7z"/><path class="w" d="M39 40h7v12h-7z"/>',
+socios:`${per(18,10,'m')}<path class="m" d="M6 37h24v10H6z"/>${per(36,20)}<path class="a" d="M24 47h24v11H24z"/>${mon(50,47,10)}`,
+asesoria:'<path class="m" d="M32 5c-12 0-19 8-19 18 0 8 5 11 8 18h22c3-7 8-10 8-18 0-10-7-18-19-18z"/><path class="t" d="M27 41l-3-16 8 5 8-5-3 16"/><path class="a" d="M23 43h18v6H23zM26 51h12l-3 7h-6z"/>',
+papeles:'<path class="a" d="M6 14h18l5 6h29v34a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path class="w" d="M13 24h38v20H13z"/><path class="t" d="M19 30h24M19 36h16"/><path class="m" d="M6 40h52v14a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/>',
+anotar:'<path class="a" d="M13 6h32a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H13z"/><path class="w" d="M19 11h25v42H19z"/><path class="t" d="M24 20h15M24 27h15M24 34h8"/><path class="m" d="m33 50 2-8 18-18 6 6-18 18z"/><path class="a" d="m49 28 4-4 6 6-4 4z"/>',
+inspeccion:`<path class="w" d="M8 8h34v48H8z"/><path class="t" d="M15 18h20M15 26h20M15 34h10"/><circle class="a" cx="40" cy="38" r="14"/><circle class="m" cx="40" cy="38" r="9"/><path class="z" style="stroke-width:6" d="m50 48 8 9"/>`,
+abogado:'<path class="r" d="M23 18v-6h18v6"/><rect class="a" x="5" y="18" width="54" height="37" rx="5"/><path class="m" d="M5 30h54v7H5z"/><rect class="w" x="27" y="28" width="10" height="11" rx="2"/>',
+otravez:'<path class="z" style="stroke-width:6" d="M50 26A20 20 0 1 0 52 38"/><path class="a" d="M57 10v20H37z"/>',
+buscar:'<circle class="a" cx="27" cy="27" r="20"/><circle class="w" cx="27" cy="27" r="13"/><path class="z" style="stroke-width:8" d="m43 43 13 13"/>',
+empresa:'<path class="a" d="M10 8h28v50H10z"/><path class="m" d="M38 24h17v34H38z"/><path class="w" d="M16 15h6v6h-6zM26 15h6v6h-6zM16 27h6v6h-6zM26 27h6v6h-6zM16 39h6v6h-6zM26 39h6v6h-6zM43 31h7v6h-7zM43 43h7v6h-7z"/>',
+uno:per(32,18)+'<path class="a" d="M20 45h24v9H20z"/>',
+dosp:per(20,18,'m')+'<path class="m" d="M8 45h24v9H8z"/>'+per(42,18)+'<path class="a" d="M30 45h24v9H30z"/>',
+muchos:per(14,8,'m')+per(32,8,'m')+per(50,8,'m')+'<path class="m" d="M2 35h60v10H2z"/>'+per(22,26)+per(42,26)+'<path class="a" d="M10 53h44v5H10z"/>',
+turnos:'<path class="a" d="M32 7a25 25 0 0 1 0 50z"/><path class="m" d="M32 7a25 25 0 0 0 0 50z"/><circle class="w" cx="21" cy="32" r="6"/><path class="w" d="M45 24a8 8 0 1 0 5 13 9 9 0 0 1-5-13z"/>',
+parcial:'<circle class="m" cx="32" cy="32" r="25"/><path class="a" d="M32 7a25 25 0 0 1 0 50z"/><circle class="w" cx="32" cy="32" r="4"/>',
+libre:'<path class="z" d="M12 32c4-10 12-10 20 0s16 10 20 0-12-10-20 0-16 10-20 0z"/>',
+nombre:'<rect class="w" x="6" y="13" width="52" height="38" rx="5"/><path class="a" d="M11 13h42a5 5 0 0 1 5 5v3H6v-3a5 5 0 0 1 5-5z"/><circle class="g" cx="19" cy="32" r="5.500"/><path class="m" d="M10 46c0-6 4-8 9-8s9 2 9 8z"/><path class="t" d="M34 31h16M34 39h11"/>',
+pueblo:'<circle class="a" cx="32" cy="32" r="25"/><path class="w" d="M32 12 36 28 52 32 36 36 32 52 28 36 12 32 28 28z"/><circle class="m" cx="32" cy="32" r="6"/>',
+capacidad:'<circle class="a" cx="28" cy="10" r="5"/><path class="z" d="M28 18v16h13l7 16M28 24h11"/><path class="r" d="M22 30a13 13 0 1 0 18 17"/>',
+privado2:'<rect class="a" x="13" y="28" width="38" height="29" rx="5"/><path class="z" d="M21 28v-7a11 11 0 0 1 22 0v7"/><circle class="w" cx="32" cy="41" r="4"/><path class="n" d="M32 43v6"/>',
+si:'<circle class="a" cx="32" cy="32" r="25"/><path class="n" style="stroke-width:6" d="m20 33 8 8 16-17"/>',
+no:'<circle class="m" cx="32" cy="32" r="25"/><path class="t" style="stroke-width:6" d="m23 23 18 18M41 23 23 41"/>',
+listo:hoja(`${lin(26,33)}${ok}`)};
+})();
+const dib=k=>`<svg class="dib" viewBox="0 0 64 64" aria-hidden="true">${DIB[k]||DIB.nose}</svg>`;
