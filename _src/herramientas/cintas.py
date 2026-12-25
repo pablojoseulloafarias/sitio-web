@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 # alto de inicio de cada detalle, sobre 884
-C={'como-ayudo':52,'compliance-laboral':120,'orientacion':205,'plazos':532,'documentos':700,'precedentes':395,'fallos':455,'publicaciones':262,'medios':610,'sobre-mi':560,'contacto':8}
+C={'como-ayudo':52,'compliance-laboral':120,'orientacion':205,'plazos':532,'documentos':700,'precedentes':395,'fallos':455,'publicaciones':262,'medios':610,'sobre-mi':560,'contacto':8,'privacidad':640}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page(viewport={'width':1920,'height':1000});g.add_init_script('window.GRABAR=1');g.goto('http://localhost:8123/');g.wait_for_function('()=>!!window.pintarObra')
     d=g.evaluate("()=>{window.pintarObra(3);return document.querySelector('.obra canvas').toDataURL('image/png')}")
