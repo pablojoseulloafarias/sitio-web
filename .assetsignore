@@ -1,0 +1,10 @@
+_src
+netlify
+.git
+.gitignore
+.wrangler
+.netlify
+node_modules
+README.md
+wrangler.jsonc
+.assetsignore

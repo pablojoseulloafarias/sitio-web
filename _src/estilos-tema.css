@@ -101,7 +101,7 @@ footer .fwm{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
 .velo{position:absolute;inset:-60px;z-index:-1;background:url(/img/obra.webp) 50% 0/100% 100%;filter:blur(60px) brightness(.5) saturate(1.2);opacity:.38}
 .cuadro{display:flex;justify-content:center;margin-inline:calc(50% - 50vw)}
 .obra{position:relative;flex:none;aspect-ratio:1920/884;width:min(100%,max(780px,calc((100svh - 310px)*2.172)));max-width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 97%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 1.6%,#000 98.4%,#0000),linear-gradient(#000 98%,#0000);mask-composite:intersect}
-.obra img,.obra canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.obra img,.obra canvas,.obra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .obra canvas{opacity:0;transition:opacity 1.2s}.obra canvas.ver{opacity:1}
 .hero .wrap.texto{display:block;padding-top:8px}
 .obra-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:14px;color:#e6e7ef}
