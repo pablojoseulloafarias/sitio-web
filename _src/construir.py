@@ -32,7 +32,7 @@ for d,m,t,desc,sec in P:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
         if d!='contacto':cuerpo+='\n\n'+L('secciones/llamado.html')
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
-    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+['sitio.js']
+    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+(['portada.js'] if not d else [])+['sitio.js']
     e=html.escape
     pag=f'''<!DOCTYPE html>
 <html lang="es">
@@ -49,7 +49,7 @@ for d,m,t,desc,sec in P:
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{U}/img/retrato.jpg">
+<meta property="og:image" content="{U}/img/logo-compartir.png">
 <meta name="twitter:card" content="summary_large_image">
 {L('icono-y-fuentes.html')}
 <link rel="stylesheet" href="{v('estilos.css')}">
