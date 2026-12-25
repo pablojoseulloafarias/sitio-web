@@ -10,5 +10,7 @@
     "run_worker_first": ["/api/*", "/publicaciones/*.html"]
   },
   "durable_objects": { "bindings": [{ "name": "BUZON", "class_name": "Buzon" }] },
+  // Vista previa de cada rama. No usa el almacén de causas.
+  "previews": {},
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Buzon"] }]
 }

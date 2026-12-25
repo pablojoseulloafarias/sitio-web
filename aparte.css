@@ -35,6 +35,7 @@ input:not([type=checkbox]),select{border:2px solid #8f93a0;border-radius:14px;mi
 .src li,.nt{background:var(--i3)}.nt{border-radius:18px}
 .tg{border-width:1.5px}.ley{color:#0f4c81}.juris{color:#842c48}.admin,.regl{color:#8a4720}.pv,.err{color:#b5332e!important}
 .cta{background:var(--col);color:#fff}.cta .btn{background:#fff;color:var(--col);border-color:#fff}.cta .o{background:none;color:#fff;border-color:rgba(255,255,255,.7)}.cta input:not([type=checkbox]){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7);color:#fff}
+.it summary em,.tsc,.dml{font-variant-numeric:normal}.cta input:not([type=checkbox]){display:block}
 /* Columnas */
 .top{background:#fff;color:var(--col);border-bottom:1px solid var(--line)}.top a{font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em}.top nav a{font:600 16px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);padding:14px 10px;letter-spacing:0}
 .kicker{font-size:15px;letter-spacing:0;text-transform:none}
