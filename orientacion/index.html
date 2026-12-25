@@ -4,13 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora laboral | Pablo José Ulloa Farías, abogado</title>
+<link rel="stylesheet" href="/aparte.css">
 <meta name="description" content="Calcula qué montos laborales puedes demandar y hasta qué día, con la ley o el fallo que respalda cada uno. Para trabajadores, empresas, sindicatos, docentes y asistentes de la educación.">
 <link rel="canonical" href="https://pabloulloa.cl/orientacion/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--paper:light-dark(#f5f6f8,#1d1f24);--ink:light-dark(#1b1d24,#efece6);--soft:light-dark(#5c5a57,#b5b1aa);--red:light-dark(#7b2039,#963350);--deep:light-dark(#4f1424,#3f111d);--cream:#fbf8f3;--gold:light-dark(#a8844f,#c9a873);--steel:light-dark(#2c3a4a,#9fb4c7);--line:light-dark(#ddd6cc,#36373e);--card:light-dark(#fff,#1f2026);--wine:light-dark(#5a1e2c,#e9b7c2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
@@ -49,7 +46,7 @@ header button{background:none;border:0;min-height:44px;padding:0 6px;text-decora
 <div id="home"><section class="hero"><div class="w"><div>
 <h1>Qué puedes demandar y hasta qué día</h1>
 <p>Responde unas preguntas y obtén un cálculo de montos y plazos, con la ley o el fallo que respalda cada uno.</p>
-<div class="who"><button data-q="trabajador"><b>Trabajo o trabajé para alguien</b><span>Despido, autodespido, deudas, acoso, accidente</span><i aria-hidden="true">›</i></button><button data-q="empresa"><b>Represento a una empresa</b><span>Demandas, despidos, multas, Ley Karin, cumplimiento</span><i aria-hidden="true">›</i></button><button data-q="sindicato"><b>Soy dirigente sindical</b><span>Negociación colectiva, fuero, prácticas antisindicales</span><i aria-hidden="true">›</i></button></div>
+<div class="who"><button data-q="trabajador" data-c="p"><span class="ico"><svg class="dib" viewBox="0 0 64 64" aria-hidden="true"><path class="m" d="M12 58c1-11 9-15 20-15s19 4 20 15z"/><path class="g" d="M19 30c0 10 5 16 13 16s13-6 13-16z"/><path class="a" d="M16 28C16 16 23 9 32 9s16 7 16 19z"/><path class="m" d="M28 7h8v20h-8z"/><rect class="a" x="11" y="26" width="42" height="6" rx="3"/><path class="k" d="M26 37v.1M38 37v.1M28 41q4 3 8 0"/></svg></span><b>Trabajo o trabajé para alguien</b><span>Despido, autodespido, deudas, acoso, accidente</span><i aria-hidden="true">›</i></button><button data-q="empresa" data-c="e"><span class="ico"><svg class="dib" viewBox="0 0 64 64" aria-hidden="true"><path class="a" d="M10 8h28v50H10z"/><path class="m" d="M38 24h17v34H38z"/><path class="w" d="M16 15h6v6h-6zM26 15h6v6h-6zM16 27h6v6h-6zM26 27h6v6h-6zM16 39h6v6h-6zM26 39h6v6h-6zM43 31h7v6h-7zM43 43h7v6h-7z"/></svg></span><b>Represento a una empresa</b><span>Demandas, despidos, multas, Ley Karin, cumplimiento</span><i aria-hidden="true">›</i></button><button data-q="sindicato" data-c="s"><span class="ico"><svg class="dib" viewBox="0 0 64 64" aria-hidden="true"><path class="m" d="M2 43c0-10 5-15 12-15s12 5 12 15z"/><circle class="g" cx="14" cy="19" r="8.500"/><path class="h" d="M5 19c0-7 4-10 9-10s9 3 9 10c-4-1-6-3-8-5-2 3-5 5-10 5z"/><path class="m" d="M38 43c0-10 5-15 12-15s12 5 12 15z"/><circle class="g" cx="50" cy="19" r="8.500"/><path class="h" d="M41 19c0-7 4-10 9-10s9 3 9 10c-4-1-6-3-8-5-2 3-5 5-10 5z"/><path class="m" d="M2 43h24v13H2zM38 43h24v13H38z"/><path class="a" d="M20 47c0-10 5-15 12-15s12 5 12 15z"/><circle class="g" cx="32" cy="23" r="8.500"/><path class="h" d="M23 23c0-7 4-10 9-10s9 3 9 10c-4-1-6-3-8-5-2 3-5 5-10 5z"/><path class="a" d="M20 47h24v11H20z"/></svg></span><b>Soy dirigente sindical</b><span>Negociación colectiva, fuero, prácticas antisindicales</span><i aria-hidden="true">›</i></button></div>
 </div><img src="/img/logo-cuadro.png" alt="Logo de Pablo José Ulloa Farías, abogado, derecho del trabajo" width="640" height="640"></div></section>
 <style>
 .tool{background:var(--paper)}.tool .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:center;padding-block:26px}.tool h2{font-size:30px}.tool p{margin:6px 0 0;max-width:62ch;color:var(--soft)}@media(max-width:600px){.tool .w{grid-template-columns:1fr}.tool .btn+div{margin-top:20px}}
@@ -66,9 +63,9 @@ header button{background:none;border:0;min-height:44px;padding:0 6px;text-decora
 .q h2{font-size:clamp(31px,6vw,42px);font-weight:600;outline:0}.q .h{color:var(--soft);margin:8px 0 0}
 .ops{display:grid;gap:10px;margin-top:22px}.op{display:block;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:54px}.op b{display:block;font-weight:700}.op span{color:var(--soft);font-size:14px}.op:hover,.op[aria-pressed=true]{border-color:var(--red);background:var(--paper)}
 label.f{display:block;margin-top:18px;font-weight:700}label.f small{display:block;font-weight:500;color:var(--soft);font-size:14px}
-input:not([type=checkbox]),select{width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1px solid light-dark(#8f877d,#777780);border-radius:10px;background:var(--card);font-size:17px}
+input:not([type=checkbox]),select{width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1px solid #8f877d;border-radius:10px;background:var(--card);font-size:17px}
 .chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:#5a1e2c}
-.err{color:light-dark(#a3141f,#ff9da5);font-weight:700;margin:16px 0 0}.go{width:100%;margin-top:26px}
+.err{color:#a3141f;font-weight:700;margin:16px 0 0}.go{width:100%;margin-top:26px}
 details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:700;padding-block:10px}
 </style>
 <section id="q" class="q w" hidden></section>
@@ -84,9 +81,9 @@ details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:7
 .it summary em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}.it summary small{grid-column:1/-1;color:var(--soft);font-weight:500;font-size:14px}.it summary small u{color:var(--wine);text-underline-offset:3px}
 .it .in{padding:0 0 16px}.it .in p{margin:0 0 10px}.off em{text-decoration:line-through;color:var(--soft)}
 .src{display:grid;gap:8px;margin:0;padding:0;list-style:none}.src li{background:var(--paper);padding:10px 12px;border-radius:10px;font-size:14px}.src a{color:var(--wine);font-weight:700}
-.tg{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;margin-inline-end:6px;border:1px solid}.ley{color:light-dark(#2c3a4a,#bcd0e2)}.juris{color:light-dark(#5a1e2c,#e9b7c2)}.admin,.regl{color:light-dark(#6e5428,#e2c99b)}.calc{color:var(--soft);border-style:dashed}
+.tg{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;margin-inline-end:6px;border:1px solid}.ley{color:#2c3a4a}.juris{color:#5a1e2c}.admin,.regl{color:#6e5428}.calc{color:var(--soft);border-style:dashed}
 @media(max-width:480px){.it summary.rng{grid-template-columns:1fr}.it summary.rng em{text-align:start}}
-.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}.dt{font:600 25px/1.1 "Schibsted Grotesk",system-ui,sans-serif;width:5.2em}.dt small{display:block;font:500 14px/1.3 "Schibsted Grotesk",system-ui,sans-serif;color:var(--soft)}.pv{color:light-dark(#a3141f,#ff9da5)!important}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}.dt{font:600 25px/1.1 "Schibsted Grotesk",system-ui,sans-serif;width:5.2em}.dt small{display:block;font:500 14px/1.3 "Schibsted Grotesk",system-ui,sans-serif;color:var(--soft)}.pv{color:#a3141f!important}
 .pl>div{border-top:1px solid var(--line);padding-block:14px}.pl p{margin:4px 0 0;color:var(--soft);font-size:15px}.pl details summary{padding:6px 0;min-height:36px;font-size:14px;color:var(--wine)}
 .nt{background:var(--paper);padding:4px 18px;border-radius:10px;margin-top:18px}.nt li{margin:10px 0}.nt ul,.docs{padding-inline-start:20px}
 .cta{background:var(--deep);color:var(--cream);margin-top:38px;padding-block:34px 40px}.cta h2{font-size:36px;font-weight:600}.cta p{max-width:58ch}.cta .btn{background:var(--cream);color:#3d1420;border-color:var(--cream)}.cta .o{background:none;color:inherit;border-color:#c9a873}.row{display:flex;flex-wrap:wrap;gap:12px}.cta input{background:rgba(255,255,255,.08);border-color:#c9a873;max-width:420px}.cta label{font-weight:700;display:block;margin-bottom:18px}
@@ -176,6 +173,7 @@ function pasos(){const a=S.a;if(a.quien==='sindicato')return['tema'];if(a.evento
  p.push('reclamo');if(a.reclamo==='si')p.push('inspeccion');if(E()&&a.evento!=='vigente')p.push('audiencia');return p}
 const campo=([k,t,l,h,o,ops])=>{const v=S.a[k]??'';return`<label class="f" for="c-${k}">${l}${o?' <small style="display:inline">(opcional)</small>':''}${h?`<small>${h}</small>`:''}`+(t==='sel'?`<select id="c-${k}" data-k="${k}">${ops.map(x=>`<option value="${x[0]}"${v===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>`:`<input id="c-${k}" data-k="${k}" data-t="${t}" ${o?'':'required'} ${t==='date'?'type="date" min="1970-01-01" max="2035-12-31"':'type="text" inputmode="'+(t==='clp'?'numeric':'decimal')+'" autocomplete="off"'} value="${t==='clp'&&v?clp(v):esc(v)}">`)+'</label>'};
 function pinta(foco=true){
+ document.body.dataset.c=S.v==='home'?'p':{empresa:'e',sindicato:'s'}[S.a.quien]||'p';
  for(const[k,n]of[['home','home'],['q','q'],['r','r']])$(k).hidden=S.v!==n;
  if(S.v==='q'){const P=pasos();S.i=Math.min(S.i,P.length-1);const id=P[S.i];if(id==='scMontos'&&S.a.scVar===undefined&&S.a.variable)S.a.scVar=S.a.variable;if(id==='scPeriodo'&&!S.a.scDesde&&S.a.inicio)S.a.scDesde=S.a.inicio;const q=Q[id](),tot=Math.max(P.length,S.a.quien==='sindicato'||['multa','monitorio','karin','diag'].includes(S.a.evento)?P.length:S.a.evento==='semcor'?5:S.a.evento==='moral'?6:S.a.evento==='edu'?7:10);
   let h=`<button class="back" id="bk" type="button">‹ Volver</button><div class="bar" role="progressbar" aria-label="Avance" aria-valuenow="${S.i+1}" aria-valuemin="1" aria-valuemax="${tot}"><i style="width:${(S.i+1)/tot*100}%"></i></div><h2 tabindex="-1" id="qt">${q.t}</h2>${q.h?`<p class="h">${q.h}</p>`:''}`;

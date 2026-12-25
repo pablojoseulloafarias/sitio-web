@@ -12,3 +12,11 @@ Sitio de pabloulloa.cl. Las páginas se arman con `python3 _src/construir.py`.
 - `wrangler.jsonc` describe la publicación. Comando: `npx wrangler deploy`. No hay que compilar.
 - `_src/buzon/atiende.mjs` tiene las reglas del buzón; `cloudflare.mjs` y `buzon.mjs` son las entradas para Cloudflare y Netlify.
 - Fuera de pabloulloa.cl se usa un buzón de prueba, separado del real.
+
+## Apariencia
+
+- `_src/estilos-fondo.css`: paleta Pantone, sello de agua y recuadro de los dibujos. Es la misma de la app y del panel.
+- `_src/estilos-portada.css`: forma de tarjetas, botones, menú y portada.
+- `_src/estilos-aparte.css`: lo mismo para la calculadora y las columnas, que traen su propio estilo. `construir.py` genera `aparte.css`.
+- `_src/dibujos.json`: dibujos de la app. En un texto se usan con `{{dib:calcular}}`.
+- Color por perfil: `data-c="p"` (personas), `"e"` (empresas), `"s"` (sindicatos).

@@ -1,38 +1,35 @@
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic={doc:'<path d="M10 4h18l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22h16M16 29h16M16 15h8" stroke="#a8844f" stroke-width="3"/>',
-shield:'<path d="M22 4 38 10v12c0 10-7 16-16 19C13 38 6 32 6 22V10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m15 22 5 5 10-11" fill="none" stroke="#a8844f" stroke-width="3.5"/>',
-coin:'<circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 12v20M27 16h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-7" fill="none" stroke="#a8844f" stroke-width="3"/>',
-group:'<circle cx="14" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 36c0-7 4-11 10-11s10 4 10 11M20 36c0-7 4-11 10-11s10 4 10 11" fill="none" stroke="#a8844f" stroke-width="3"/>',
-table:'<rect x="6" y="8" width="32" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 18h32M22 18v18" stroke="#a8844f" stroke-width="3"/>',
-law:'<path d="M22 6v32M10 38h24M8 12h28" stroke="currentColor" stroke-width="3"/><path d="M8 12 3 24h10zM36 12l-5 12h10z" fill="none" stroke="#a8844f" stroke-width="3"/>'};
+const ic=/*DIBUJOS*/{};
 const svcs={p:[
- {i:'doc',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar']},
- {i:'shield',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar']},
- {i:'coin',t:'Cobro de prestaciones',d:'Remuneraciones, horas extra, feriado o cotizaciones que no te pagaron.',l:['Horas extraordinarias','Feriado proporcional','Cotizaciones previsionales']}],
+ {i:'despido',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar']},
+ {i:'escudo',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar']},
+ {i:'deuda',t:'Cobro de prestaciones',d:'Remuneraciones, horas extra, feriado o cotizaciones que no te pagaron.',l:['Horas extraordinarias','Feriado proporcional','Cotizaciones previsionales']}],
 s:[
- {i:'group',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
- {i:'law',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
- {i:'table',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}],
+ {i:'negociacion',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
+ {i:'sindical',t:'Prácticas antisindicales',d:'Denuncia y litigio cuando se presiona a socios, se despide a dirigentes o se obstaculiza al sindicato.',l:['Fuero sindical','Desafuero','Multas y reintegro']},
+ {i:'asesoria',t:'Asesoría permanente',d:'Respaldo jurídico mensual para la directiva: consultas, asambleas, estatutos y elecciones.',l:['Reforma de estatutos','Capacitación a socios','Revisión de instrumentos colectivos']}],
 e:[
- {i:'table',t:'Compliance laboral',d:'Diagnóstico y plan para corregir contratos, jornada, remuneraciones y cotizaciones antes de una multa o un juicio.',l:['Diagnóstico y plan por prioridad','Reglamento interno','Seguimiento de cambios legales'],u:'/compliance-laboral/',v:'Ver cómo funciona'},
- {i:'group',t:'Compliance para MIPYMES',d:'Lo que te exige la ley según cuántas personas trabajan contigo, sin documentos de más.',l:['Obligaciones según tu tamaño','Contratos y protocolos básicos','Plazos y rebajas de multas'],u:'/compliance-laboral/#mipymes',v:'Ver el plan para MIPYMES'},
- {i:'shield',t:'Ley Karin',d:'Protocolo de prevención, procedimiento de investigación y capacitación para jefaturas y equipos.',l:['Protocolo y canal de denuncia','Investigaciones','Medidas de resguardo']},
- {i:'doc',t:'Contratos y despidos',d:'Revisión antes de contratar o despedir, que es cuando todavía se puede corregir.',l:['Contratos y anexos','Causal y carta de aviso','Finiquitos']},
- {i:'coin',t:'Capacitación',d:'Charlas y talleres para jefaturas, equipos y encargados de personas.',l:['Ley Karin','Jornada y remuneraciones','Trato y prevención de conflictos']},
- {i:'law',t:'Defensa y fiscalizaciones',d:'Representación en juicios laborales, comparendos y recursos contra multas de la Inspección del Trabajo.',l:['Contestación de demandas','Comparendos de conciliación','Reconsideración de multas']}]};
+ {i:'ley',t:'Compliance laboral',d:'Diagnóstico y plan para corregir contratos, jornada, remuneraciones y cotizaciones antes de una multa o un juicio.',l:['Diagnóstico y plan por prioridad','Reglamento interno','Seguimiento de cambios legales'],u:'/compliance-laboral/',v:'Ver cómo funciona'},
+ {i:'privado',t:'Compliance para MIPYMES',d:'Lo que te exige la ley según cuántas personas trabajan contigo, sin documentos de más.',l:['Obligaciones según tu tamaño','Contratos y protocolos básicos','Plazos y rebajas de multas'],u:'/compliance-laboral/#mipymes',v:'Ver el plan para MIPYMES'},
+ {i:'escudo',t:'Ley Karin',d:'Protocolo de prevención, procedimiento de investigación y capacitación para jefaturas y equipos.',l:['Protocolo y canal de denuncia','Investigaciones','Medidas de resguardo']},
+ {i:'finiquito',t:'Contratos y despidos',d:'Revisión antes de contratar o despedir, que es cuando todavía se puede corregir.',l:['Contratos y anexos','Causal y carta de aviso','Finiquitos']},
+ {i:'constitucion',t:'Capacitación',d:'Charlas y talleres para jefaturas, equipos y encargados de personas.',l:['Ley Karin','Jornada y remuneraciones','Trato y prevención de conflictos']},
+ {i:'demanda',t:'Defensa y fiscalizaciones',d:'Representación en juicios laborales, comparendos y recursos contra multas de la Inspección del Trabajo.',l:['Contestación de demandas','Comparendos de conciliación','Reconsideración de multas']}]};
 const $=i=>document.getElementById(i);
 // /contacto/?para=empresa deja elegida la opción
-if($('ft')&&new URLSearchParams(location.search).get('para')==='empresa')$('ft').value='Empresa';
+if($('ft')){const o={empresa:'Empresa',sindicato:'Sindicato'}[new URLSearchParams(location.search).get('para')];if(o)$('ft').value=o}
 // Menú en celular
-{const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a)})}
+{const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a);b.textContent=a?'Cerrar':'Menú'});
+ const m=$('mas'),g=$('masg'),ab=x=>{m.setAttribute('aria-expanded',x);g.classList.toggle('on',x)};m.addEventListener('click',()=>ab(m.getAttribute('aria-expanded')!=='true'));
+ document.addEventListener('click',e=>{if(!e.target.closest('.nav-g'))ab(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on')){ab(false);m.focus()}})}
 // Enlaces antiguos (pabloulloa.cl/#causas) llevan a la página nueva
 if(location.pathname==='/'){const v={ayuda:'como-ayudo',fallos:'fallos',causas:'precedentes',terreno:'medios',medios:'medios',publicaciones:'publicaciones',plazos:'plazos',sobre:'sobre-mi',trayectoria:'sobre-mi',contacto:'contacto'};const ir=()=>{const d=v[location.hash.slice(1)];if(d)location.replace('/'+d+'/')};ir();addEventListener('hashchange',ir)}
 // Cada bloque funciona solo en la página que contiene su sección
 if($('svcs')){
 const sv=$('svcs');
-const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><svg viewBox="0 0 44 44">${ic[s.i]}</svg><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>${s.u?`<a class="vm" href="${s.u}">${s.v}</a>`:''}</article>`).join('');
-document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(b.dataset.w)}));
+const drawS=w=>sv.innerHTML=svcs[w].map(s=>`<article class="svc"><span class="ico"><svg class="dib" viewBox="0 0 64 64" aria-hidden="true">${ic[s.i]}</svg></span><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>${s.u?`<a class="vm" href="${s.u}">${s.v}</a>`:''}</article>`).join('');
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.dataset.c=b.dataset.w;drawS(b.dataset.w)}));
 {const k={trabajador:'p',sindicato:'s',empresa:'e'}[new URLSearchParams(location.search).get('para')]||'p';document.querySelector(`.who button[data-w=${k}]`).click()}
 }
 
@@ -73,7 +70,7 @@ if($('pfeat')){
 let pcat='Todo',q='';const pf=document.getElementById('pf'),pfe=document.getElementById('pfeat'),pm=document.getElementById('pmore');
 const cats=['Todo',...new Set(posts.map(p=>p.c))];
 const drawPF=()=>pf.innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${pcat===c}">${esc(c)}</button>`).join('');
-const card=(p,feat)=>`<article class="post ${feat?'feat':'mini'}"><div class="k">${fmt(p.f)} · ${esc(p.c)}</div><h3>${esc(p.t)}</h3><p style="margin:4px 0 0">${esc(p.r)}</p><details><summary>Leer completo</summary><div class="body">${esc(p.b)}</div></details>${p.u?`<p style="margin:10px 0 0"><a href="${p.u}">Leer el artículo completo</a></p>`:''}</article>`;
+const card=(p,feat)=>`<article class="post ${feat?'feat':'mini'}"><div class="k">${fmt(p.f)} · ${esc(p.c)}</div><h3>${esc(p.t)}</h3><p style="margin:4px 0 0">${esc(p.r)}</p><details><summary>${p.u?'Leer resumen':'Leer completo'}</summary><div class="body">${esc(p.b)}</div></details>${p.u?`<p style="margin:10px 0 0"><a href="${p.u}">Leer el artículo completo</a></p>`:''}</article>`;
 const drawP=()=>{const n=q.toLowerCase();const l=posts.filter(p=>(pcat==='Todo'||p.c===pcat)&&(!n||(p.t+p.r+p.b+p.c).toLowerCase().includes(n))).sort((a,b)=>b.f.localeCompare(a.f));
  if(!l.length){pfe.innerHTML='<p class="empty">No encontré publicaciones con esa búsqueda.</p>';pm.innerHTML='';return}
  pfe.innerHTML=card(l[0],true);pm.innerHTML=l.slice(1).map(p=>card(p,false)).join('')||'<p class="empty">Sin más publicaciones en este tema.</p>'};

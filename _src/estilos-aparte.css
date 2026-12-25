@@ -1,0 +1,25 @@
+/* Solo para la calculadora y las columnas. Anidado en html para mandar sobre el estilo propio de cada página. */
+html{
+h1,h2,h3{letter-spacing:-.02em}
+.btn{min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:17px}.btn.solid{background:var(--col);border-color:var(--col);color:#fff}.btn:hover{border-color:var(--col)}
+/* Calculadora */
+header{background:#fff;color:var(--col);border-bottom:1px solid var(--line)}header svg g{stroke:currentColor}header svg circle{fill:currentColor}header b{font:600 20px/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-transform:uppercase}header small{color:var(--soft);font-size:14px}header button{font-size:16px;font-weight:600}
+.hero{background:none;color:var(--ink)}.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;line-height:1.08}.hero p{font-size:19px;color:var(--soft)}.hero img{outline:0;border-radius:24px}
+.who{gap:12px}.who button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:14px 18px;grid-template-columns:68px minmax(0,1fr) auto;gap:2px 16px}.who .ico{grid-area:1/1/3/2}.who b{align-self:end}.who span:not(.ico){grid-column:2;align-self:start}.who i{grid-area:1/3/3/4}.who button:hover{background:var(--card);border-color:var(--col)}.who b{font-size:20px;color:var(--col)}.who span{font-size:16px;color:var(--soft)}.who i{color:var(--col)}
+.tool{background:none;max-width:1080px;margin-inline:auto;padding-inline:max(18px,4vw)}.tool .w{max-width:none;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px clamp(18px,3vw,32px);gap:22px 32px}.tool h2{font-size:24px}
+.how h2{font-size:28px}.how li{border-top:0}
+.op{border:2px solid var(--line);border-radius:18px;font-size:18px}.op span{font-size:16px}.op:hover,.op[aria-pressed=true]{border-color:var(--col);background:var(--i3)}
+.q h2{font-size:clamp(28px,5vw,38px);font-weight:700}.bar{height:8px;background:#fff}.chk input{accent-color:var(--col)}
+input:not([type=checkbox]),select{border:2px solid #8f93a0;border-radius:14px;min-height:54px}
+.r1{background:var(--col);color:#fff}.r1 .back{color:#fff}
+.dots i{border-color:rgba(255,255,255,.75)}.dots .u{background:var(--i2);border-color:var(--i2)}.dots .s{background:repeating-linear-gradient(45deg,var(--i2) 0 2px,transparent 2px 5px)}.dots .x{border-color:rgba(255,255,255,.35)}.dots .l{background:#fff}
+.src li,.nt{background:var(--i3)}.nt{border-radius:18px}
+.tg{border-width:1.5px}.ley{color:#0f4c81}.juris{color:#842c48}.admin,.regl{color:#8a4720}.pv,.err{color:#b5332e!important}
+.cta{background:var(--col);color:#fff}.cta .btn{background:#fff;color:var(--col);border-color:#fff}.cta .o{background:none;color:#fff;border-color:rgba(255,255,255,.7)}.cta input:not([type=checkbox]){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7);color:#fff}
+/* Columnas */
+.top{background:#fff;color:var(--col);border-bottom:1px solid var(--line)}.top a{font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em}.top nav a{font:600 16px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);padding:14px 10px;letter-spacing:0}
+.kicker{font-size:15px;letter-spacing:0;text-transform:none}
+.dek,.dek em{font-style:normal}.author{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+th{background:var(--col);color:#fff}td{background:var(--card)}.closing{background:var(--i3);border:0;border-radius:20px}
+blockquote{border-color:var(--i2)}.foot{background:var(--col);color:#fff}.foot a{color:#fff}
+}
