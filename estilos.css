@@ -12,11 +12,11 @@
 :root,[data-c]{--red:var(--col);--deep:var(--col);--redink:#fff;--cream:#fff;--gold:var(--i2);--steel:var(--col);--wine:var(--col)}
 body{position:relative}
 /* Sello de agua: pinceladas en remolino (img/trazos.svg, hecho con herramientas/trazos.py), mas tenues al centro, donde se lee */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--col);opacity:.15;-webkit-mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);-webkit-mask-composite:source-in;mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);mask-composite:intersect}
-@media(max-width:760px){body::before{opacity:.12;-webkit-mask:var(--trazos) 88% 50%/auto 100% no-repeat;mask:var(--trazos) 88% 50%/auto 100% no-repeat}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--col);opacity:.105;-webkit-mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);-webkit-mask-composite:source-in;mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);mask-composite:intersect}
+@media(max-width:760px){body::before{opacity:.08;-webkit-mask:var(--trazos) 88% 50%/auto 100% no-repeat;mask:var(--trazos) 88% 50%/auto 100% no-repeat}}
 @media print{body::before,.cinta{display:none}}
 /* Franja con un detalle del cuadro, distinto en cada seccion */
-.cinta{position:relative;height:clamp(46px,5.2vw,84px);overflow:hidden;background:#1d2550}
+.cinta{position:relative;height:clamp(38px,4vw,68px);overflow:hidden;background:#1d2550}
 .cinta::before{content:"";position:absolute;inset:0 -12% 0 0;background:var(--c) 0 50%/cover;animation:cinta 80s ease-in-out infinite alternate}
 @keyframes cinta{to{transform:translateX(-10.7%)}}
 @media(prefers-reduced-motion:reduce){.cinta::before{animation:none}}
@@ -315,7 +315,7 @@ a:not([class]):hover{text-underline-offset:4px}
 /* Portada: la pintura como un cuadro colgado, y debajo una sola pregunta */
 .hero{padding-block:0 20px!important}
 /* La franja va de borde a borde; como el cuadro es mas alto, la vista lo recorre despacio de la luna al agua */
-.cuadro{--alto:min(100vw*884/1920,max(300px,58svh));position:relative;height:var(--alto);margin-inline:calc(50% - 50vw);overflow:hidden;background:#1d2550}
+.cuadro{--alto:min(100vw*884/1920,max(300px,54svh));position:relative;height:var(--alto);margin-inline:calc(50% - 50vw);overflow:hidden;background:#1d2550}
 .obra{position:relative;aspect-ratio:1920/884;width:100%;animation:recorrido 48s ease-in-out infinite alternate}.quieta .obra{animation-play-state:paused}
 @keyframes recorrido{0%,8%{transform:none}92%,to{transform:translateY(calc(var(--alto) - 100%))}}
 @media(prefers-reduced-motion:reduce){.obra{animation:none}}
@@ -324,7 +324,7 @@ a:not([class]):hover{text-underline-offset:4px}
 .hero .wrap.texto{display:block}
 .obra-pie{position:absolute;inset:auto max(4vw,14px) 14px auto;display:flex;align-items:center;gap:2px 12px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.93);font-size:15px;color:var(--ink)}
 .obra-pausa{font:inherit;font-weight:700;min-height:44px;padding:0 2px;border:0;background:none;color:var(--col);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:26px auto 8px;max-width:none;text-align:center;color:var(--ink)}
+.hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:20px auto 6px;max-width:none;text-align:center;color:var(--ink)}
 .hero p{font-size:clamp(18px,1.5vw,20px);max-width:none;margin:0 auto 24px;text-align:center;text-wrap:balance}
 .quien,.puertas{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:none}.quien{grid-template-columns:repeat(3,minmax(0,1fr))}.puertas{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
 .quien a,.puertas a,.pym a{display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}

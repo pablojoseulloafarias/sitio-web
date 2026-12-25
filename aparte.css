@@ -12,11 +12,11 @@
 :root,[data-c]{--red:var(--col);--deep:var(--col);--redink:#fff;--cream:#fff;--gold:var(--i2);--steel:var(--col);--wine:var(--col)}
 body{position:relative}
 /* Sello de agua: pinceladas en remolino (img/trazos.svg, hecho con herramientas/trazos.py), mas tenues al centro, donde se lee */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--col);opacity:.15;-webkit-mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);-webkit-mask-composite:source-in;mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);mask-composite:intersect}
-@media(max-width:760px){body::before{opacity:.12;-webkit-mask:var(--trazos) 88% 50%/auto 100% no-repeat;mask:var(--trazos) 88% 50%/auto 100% no-repeat}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--col);opacity:.105;-webkit-mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);-webkit-mask-composite:source-in;mask:var(--trazos) 50% 50%/cover no-repeat,radial-gradient(ellipse 62% 80% at 46% 50%,rgba(0,0,0,.3),#000);mask-composite:intersect}
+@media(max-width:760px){body::before{opacity:.08;-webkit-mask:var(--trazos) 88% 50%/auto 100% no-repeat;mask:var(--trazos) 88% 50%/auto 100% no-repeat}}
 @media print{body::before,.cinta{display:none}}
 /* Franja con un detalle del cuadro, distinto en cada seccion */
-.cinta{position:relative;height:clamp(46px,5.2vw,84px);overflow:hidden;background:#1d2550}
+.cinta{position:relative;height:clamp(38px,4vw,68px);overflow:hidden;background:#1d2550}
 .cinta::before{content:"";position:absolute;inset:0 -12% 0 0;background:var(--c) 0 50%/cover;animation:cinta 80s ease-in-out infinite alternate}
 @keyframes cinta{to{transform:translateX(-10.7%)}}
 @media(prefers-reduced-motion:reduce){.cinta::before{animation:none}}
