@@ -19,6 +19,7 @@ P=[
 ('medios','Medios','En los medios y en terreno','Columnas, entrevistas, exposiciones y capacitaciones de Pablo Ulloa.',['medios','terreno']),
 ('sobre-mi','Sobre mí','Sobre mí','Trayectoria, formación y roles directivos de Pablo José Ulloa Farías, abogado laboral en Concepción.',['sobre','trayectoria']),
 ('contacto','Contacto','Contacto','Escríbele a Pablo Ulloa, abogado laboral en Concepción, con atención en todo Chile. Teléfono, WhatsApp y correo.',['contacto']),
+('privacidad',None,'Política de privacidad','Qué datos personales trata pabloulloa.cl, para qué los usa y cómo ejercer tus derechos.',['privacidad']),
 ]
 # Dibujos de la app: {{dib:nombre}} en los textos, ic[nombre] en sitio.js
 D=json.loads(L('dibujos.json'))
@@ -40,7 +41,7 @@ for d,m,t,desc,sec in P:
     cuerpo='\n\n'.join(dib(L(f'secciones/{x}.html')) for x in sec)
     if d:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
-        if d!='contacto':cuerpo+='\n\n'+dib(L('secciones/llamado.html'))
+        if d not in('contacto','privacidad'):cuerpo+='\n\n'+dib(L('secciones/llamado.html'))
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
     js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+(['portada.js'] if not d else [])+['sitio.js']
     e=html.escape
