@@ -1,3 +1,7 @@
 /medios /publicaciones/#medios 301
 /medios/ /publicaciones/#medios 301
 /medios/index.html /publicaciones/#medios 301
+
+# El panel pasó a la app para abogados y estudios
+/panel /estudio/ 302
+/panel/* /estudio/ 302

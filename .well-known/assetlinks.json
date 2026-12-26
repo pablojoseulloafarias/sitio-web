@@ -1,1 +1,26 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"cl.pabloulloa.micasolaboral","sha256_cert_fingerprints":["D0:90:DF:5E:34:BB:5B:DB:28:9F:8F:45:54:49:DA:84:4F:4C:6A:4C:C6:40:3E:45:1F:61:82:9C:64:85:D2:38"]}}]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "cl.pabloulloa.micasolaboral",
+   "sha256_cert_fingerprints": [
+    "D0:90:DF:5E:34:BB:5B:DB:28:9F:8F:45:54:49:DA:84:4F:4C:6A:4C:C6:40:3E:45:1F:61:82:9C:64:85:D2:38"
+   ]
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "cl.pabloulloa.miscausas",
+   "sha256_cert_fingerprints": [
+    "D0:90:DF:5E:34:BB:5B:DB:28:9F:8F:45:54:49:DA:84:4F:4C:6A:4C:C6:40:3E:45:1F:61:82:9C:64:85:D2:38"
+   ]
+  }
+ }
+]
