@@ -25,6 +25,8 @@ if($('ft')){const o={empresa:'Empresa',sindicato:'Sindicato'}[new URLSearchParam
  document.addEventListener('click',e=>{if(!e.target.closest('.nav-g'))ab(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on')){ab(false);m.focus()}})}
 // Enlaces antiguos (pabloulloa.cl/#causas) llevan a la página nueva
 if(location.pathname==='/'){const v={ayuda:'como-ayudo',fallos:'fallos',causas:'precedentes',terreno:'publicaciones/#medios',medios:'publicaciones/#medios',publicaciones:'publicaciones',plazos:'plazos',sobre:'sobre-mi',trayectoria:'sobre-mi',contacto:'contacto'};const ir=()=>{const d=v[location.hash.slice(1)];if(d)location.replace('/'+d+(d.includes('#')?'':'/'))};ir();addEventListener('hashchange',ir)}
+// Portada: pausar el cambio de pinturas
+if($('pausa'))$('pausa').onclick=e=>{const q=e.target.closest('.franja').classList.toggle('quieta');e.target.textContent=q?'Reanudar':'Pausar'};
 // Cada bloque funciona solo en la página que contiene su sección
 if($('svcs')){
 const sv=$('svcs');
