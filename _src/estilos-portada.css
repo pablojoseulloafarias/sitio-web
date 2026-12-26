@@ -10,9 +10,9 @@ h2{font-size:clamp(26px,3vw,36px)}.pag h1{font-size:clamp(32px,4.2vw,50px)}
 a:not([class]):hover{text-underline-offset:4px}
 /* Portada: franja baja con las dos pinturas completas, quietas, y debajo el servicio */
 .hero{padding-block:0 20px!important}.hero .wrap.texto{display:block}
-.franja{margin:0 calc(50% - 50vw);background:#232a45;color:#fff}.franja .wrap{display:flex;align-items:center;justify-content:center;gap:14px;padding-block:14px}
+.franja{margin:0 calc(50% - 50vw);background:#232a45;color:#fff}.franja .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding-block:14px 8px}
 .franja img{display:block;flex:none;width:auto;height:clamp(130px,22svh,185px);border-radius:6px}
-.franja figcaption{margin-inline-end:26px;font-size:17px;line-height:1.3;color:#d5d9e6}.franja b{display:block;max-width:10em;margin-top:3px;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#fff}
+.franja figcaption{order:1;flex:1 0 100%;text-align:center;font-size:16px;line-height:1.35;color:#d5d9e6}.franja b{font-weight:600;color:#fff}.franja b::before{content:"· "}
 .ini{margin:clamp(18px,2.4vw,28px) 0 clamp(18px,2vw,26px)}.ini-t{display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero h1{font-size:clamp(29px,3vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;max-width:26em;color:var(--ink);text-wrap:balance}
 .hero p{font-size:clamp(18px,1.4vw,20px);max-width:none;margin:0 0 16px;text-wrap:balance}
@@ -84,5 +84,5 @@ textarea{min-height:140px}
 .priv-t{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,48px)}.priv-t>*{max-width:74ch}.priv-t h3{font-size:22px;margin:30px 0 6px}.priv-t h3:first-child{margin-top:0}.priv-t p{margin:0 0 10px}.priv-t dl{margin:0}.priv-t dt{font-weight:700;margin-top:14px}.priv-t dd{margin:2px 0 0}.priv-t a{color:#842c48}.priv-t li{margin:8px 0}
 @media(max-width:760px){.priv-r{grid-template-columns:1fr}}
 
-@media(max-width:940px){.franja .wrap{flex-wrap:wrap;gap:8px;padding:10px 10px 8px;width:100%}.franja img{height:auto;min-width:0;flex:2.17 1 0}.franja img+img{flex-grow:1.504}.franja figcaption{order:1;margin:0;flex:1 0 100%;text-align:center;font-size:15px}.franja b{display:inline;font-size:15px}.franja b::before{content:"· "}}
+@media(max-width:940px){.franja .wrap{flex-wrap:wrap;gap:8px;padding:10px 10px 8px;width:100%}.franja img{height:auto;min-width:0;flex:2.17 1 0}.franja img+img{flex-grow:1.504}.franja figcaption{font-size:15px}}
 @media(max-width:760px){.ini{margin-top:14px}.ini-t{align-items:stretch;text-align:start}.hero h1,.hero p{text-wrap:wrap}}
