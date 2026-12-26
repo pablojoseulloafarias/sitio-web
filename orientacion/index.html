@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora laboral | Pablo José Ulloa Farías, abogado</title>
 <link rel="stylesheet" href="/aparte.css">
+<link rel="stylesheet" href="/menu.css">
 <meta name="description" content="Calcula qué montos laborales puedes demandar y hasta qué día, con la ley o el fallo que respalda cada uno. Para trabajadores, empresas, sindicatos, docentes y asistentes de la educación.">
 <link rel="canonical" href="https://pabloulloa.cl/orientacion/">
 <style>
@@ -21,16 +22,13 @@ button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--deep);color:var(--cream);border-bottom:1px solid #c9a873}
-header .w{display:flex;align-items:center;gap:12px;padding-block:10px}
-header svg{width:38px;height:38px;flex:none}
-header a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;margin-inline-end:auto}
-header b{display:block;font:500 17px/1.1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.06em}header small{color:#e7d3ad;font-size:13px}
-header button{background:none;border:0;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
-</style>
-<header><div class="w"><a href="https://pabloulloa.cl/"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><g fill="none" stroke="#e7d3ad" stroke-linecap="round" stroke-linejoin="round"><path d="M48.65 71.51 L48.96 69.05 L51.04 69.05 L51.35 71.51 L53.90 72.34 L53.90 72.34 L55.60 70.53 L57.27 71.75 L56.08 73.92 L57.66 76.10 L57.66 76.10 L60.10 75.63 L60.74 77.60 L58.49 78.65 L58.49 81.35 L58.49 81.35 L60.74 82.40 L60.10 84.37 L57.66 83.90 L56.08 86.08 L56.08 86.08 L57.27 88.25 L55.60 89.47 L53.90 87.66 L51.35 88.49 L51.35 88.49 L51.04 90.95 L48.96 90.95 L48.65 88.49 L46.10 87.66 L46.10 87.66 L44.40 89.47 L42.73 88.25 L43.92 86.08 L42.34 83.90 L42.34 83.90 L39.90 84.37 L39.26 82.40 L41.51 81.35 L41.51 78.65 L41.51 78.65 L39.26 77.60 L39.90 75.63 L42.34 76.10 L43.92 73.92 L43.92 73.92 L42.73 71.75 L44.40 70.53 L46.10 72.34 L48.65 71.51Z" stroke-width="1.6"/><circle cx="50" cy="80" r="3.2" stroke-width="1.6"/><path d="M50 69V16" stroke-width="1.6"/><path d="M16 27H84" stroke-width="1.6"/><path d="M22 27V44M78 27V44" stroke-width=".9"/><path d="M12 44Q22 53 32 44M68 44Q78 53 88 44" stroke-width="1.6"/><path d="M12 44H32M68 44H88" stroke-width=".9"/></g><circle cx="50" cy="13" r="2.4" fill="#e7d3ad"/></svg><span><b>Pablo José Ulloa Farías</b><small>Abogado, Derecho del Trabajo</small></span></a><button id="verF" type="button">Fuentes</button></div></header>
+<!--menu--><header class="top sitio"><div class="wrap">
+  <a class="brand" href="/" aria-label="Pablo José Ulloa Farías, abogado, derecho del trabajo"><svg viewBox="0 0 100 100" class="mark" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M48.65 71.51 L48.96 69.05 L51.04 69.05 L51.35 71.51 L53.90 72.34 L53.90 72.34 L55.60 70.53 L57.27 71.75 L56.08 73.92 L57.66 76.10 L57.66 76.10 L60.10 75.63 L60.74 77.60 L58.49 78.65 L58.49 81.35 L58.49 81.35 L60.74 82.40 L60.10 84.37 L57.66 83.90 L56.08 86.08 L56.08 86.08 L57.27 88.25 L55.60 89.47 L53.90 87.66 L51.35 88.49 L51.35 88.49 L51.04 90.95 L48.96 90.95 L48.65 88.49 L46.10 87.66 L46.10 87.66 L44.40 89.47 L42.73 88.25 L43.92 86.08 L42.34 83.90 L42.34 83.90 L39.90 84.37 L39.26 82.40 L41.51 81.35 L41.51 78.65 L41.51 78.65 L39.26 77.60 L39.90 75.63 L42.34 76.10 L43.92 73.92 L43.92 73.92 L42.73 71.75 L44.40 70.53 L46.10 72.34 L48.65 71.51Z" stroke-width="1.6"/><circle cx="50" cy="80" r="3.2" stroke-width="1.6"/><path d="M50 69V16" stroke-width="1.6"/><path d="M16 27H84" stroke-width="1.6"/><path d="M22 27V44M78 27V44" stroke-width=".9"/><path d="M12 44Q22 53 32 44M68 44Q78 53 88 44" stroke-width="1.6"/><path d="M12 44H32M68 44H88" stroke-width=".9"/></g><circle cx="50" cy="13" r="2.4" fill="currentColor"/></svg><span class="wm">PABLO JOSÉ ULLOA FARÍAS<small>ABOGADO · DERECHO DEL TRABAJO</small></span></a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="/como-ayudo/">Cómo ayudo</a><a href="/orientacion/" aria-current="page">Calculadora</a><a href="/plazos/">Plazos</a><a href="/documentos/">Documentos</a><a href="/sobre-mi/">Sobre mí</a><div class="nav-g"><button type="button" id="mas" aria-expanded="false" aria-controls="masg">Fallos y columnas</button><div id="masg"><a href="/precedentes/">Precedentes</a><a href="/fallos/">Fallos</a><a href="/publicaciones/">Publicaciones y medios</a></div></div><a href="/contacto/">Contacto</a></nav>
+</div></header><!--/menu-->
 <div class="cinta" style="--c:url(/img/cinta-orientacion.webp)" aria-hidden="true"></div>
+<div class="w fbar"><button id="verF" type="button">Leyes y fallos que uso para calcular</button></div>
 <main id="m">
 <style>
 .hero{background:linear-gradient(115deg,var(--red),var(--deep));color:var(--cream)}
@@ -94,6 +92,7 @@ details.mas{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:7
 <section id="r" hidden></section>
 </main>
 <p class="credito">Franja superior: detalle de una pintura de Gustavo Fuentealba Andrades. <a href="/privacidad/">Política de privacidad</a></p>
+<script src="/menu.js"></script>
 <script src="motor.js"></script>
 <script src="educacion.js"></script>
 <script>

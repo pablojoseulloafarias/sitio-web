@@ -7,7 +7,7 @@ R=Path(__file__).resolve().parent.parent;S=R/'_src';L=lambda p:(S/p).read_text()
 MARCA='Pablo José Ulloa Farías · Abogado Laboral';U='https://pabloulloa.cl'
 # carpeta, menú, título, descripción, secciones
 P=[
-('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Asesoría a trabajadores, sindicatos y empresas: despidos, Ley Karin, negociación colectiva y cumplimiento laboral. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','portada-accesos']),
+('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Asesoría a trabajadores, sindicatos y empresas: despidos, Ley Karin, negociación colectiva y cumplimiento laboral. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','opiniones','portada-accesos']),
 ('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Asesoría laboral para trabajadores, sindicatos y empresas: despidos, tutela de derechos, negociación colectiva, Ley Karin y compliance laboral.',['ayuda']),
 ('compliance-laboral',None,'Compliance laboral para empresas y MIPYMES','Compliance laboral para empresas y MIPYMES en Chile: diagnóstico, contratos, jornada, reglamento interno, Ley Karin y qué hacer ante una fiscalización.',['compliance']),
 ('orientacion','Calculadora',None,None,None),
@@ -15,8 +15,7 @@ P=[
 ('documentos','Documentos','Documentos laborales','Código del Trabajo, leyes, dictámenes de la Dirección del Trabajo, Contraloría y SUSESO, poderes, declaraciones y formularios laborales para descargar.',['documentos']),
 ('precedentes','Precedentes','Precedentes','Sentencias favorables en causas laborales en que ha participado Pablo Ulloa, con tribunal, fecha y rol.',['causas']),
 ('fallos','Fallos','Fallos relevantes','Sentencias laborales recientes de la Corte Suprema y las Cortes de Apelaciones, explicadas en simple y con enlace a la sentencia.',['fallos']),
-('publicaciones','Publicaciones','Publicaciones y noticias','Columnas y explicaciones sobre derecho laboral chileno: despidos, Ley Karin, sindicatos y cambios legales.',['publicaciones']),
-('medios','Medios','En los medios y en terreno','Columnas, entrevistas, exposiciones y capacitaciones de Pablo Ulloa.',['medios','terreno']),
+('publicaciones','Publicaciones y medios','Publicaciones y medios','Columnas, entrevistas y capacitaciones de Pablo Ulloa sobre derecho laboral chileno: despidos, Ley Karin, sindicatos y cambios legales.',['publicaciones','medios']),
 ('sobre-mi','Sobre mí','Sobre mí','Trayectoria, formación y roles directivos de Pablo José Ulloa Farías, abogado laboral en Concepción.',['sobre','trayectoria']),
 ('contacto','Contacto','Contacto','Escríbele a Pablo Ulloa, abogado laboral en Concepción, con atención en todo Chile. Teléfono, WhatsApp y correo.',['contacto']),
 ('privacidad',None,'Política de privacidad','Qué datos personales trata pabloulloa.cl, para qué los usa y cómo ejercer tus derechos.',['privacidad']),
@@ -24,26 +23,31 @@ P=[
 # Dibujos de la app: {{dib:nombre}} en los textos, ic[nombre] en sitio.js
 D=json.loads(L('dibujos.json'))
 dib=lambda t:re.sub(r'\{\{dib:(\w+)\}\}',lambda m:f'<svg class="dib" viewBox="0 0 64 64" aria-hidden="true">{D[m[1]]}</svg>',t)
-(R/'estilos.css').write_text('\n'.join(L(f'estilos-{x}.css') for x in ('fondo','base','paginas','tema','portada'))+'\n')
+(R/'estilos.css').write_text('\n'.join(L(f'estilos-{x}.css') for x in ('fondo','base','paginas','tema','portada','menu'))+'\n')
 # La calculadora y las columnas traen su propio estilo; aparte.css les pone la misma paleta y el mismo fondo
 (R/'aparte.css').write_text(L('estilos-fondo.css')+'\n'+L('estilos-aparte.css')+'\n')
 js=L('sitio.js');usa=sorted(set(re.findall(r"\{i:'(\w+)'",js)))
 (R/'sitio.js').write_text(js.replace('/*DIBUJOS*/{}',json.dumps({k:D[k] for k in usa},ensure_ascii=False))+'\n')
-MAS=('precedentes','fallos','publicaciones','medios')
+MAS=('precedentes','fallos','publicaciones')
+(R/'menu.css').write_text(L('estilos-menu.css')+'\n')
+(R/'menu.js').write_text('{const $=i=>document.getElementById(i);\n'+re.search(r'// Menú en celular\n(.*?)// Enlaces antiguos',js,re.S)[1]+'}\n')
 v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for d,m,t,desc,sec in P:
-    if sec is None:continue
     url=f'{U}/{d}/' if d else U+'/'
     act=d if d!='compliance-laboral' else 'como-ayudo'
     enl=lambda q:''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==act else '')+f'>{b}</a>' for a,b,*_ in P if b and q(a))
     todos=enl(lambda a:True)
     menu=enl(lambda a:a not in MAS and a!='contacto')+f'<div class="nav-g"><button type="button" id="mas" aria-expanded="false" aria-controls="masg"{" class=act" if act in MAS else ""}>Fallos y columnas</button><div id="masg">{enl(lambda a:a in MAS)}</div></div>'+enl(lambda a:a=='contacto')
+    if sec is None:
+        # la calculadora es una página propia: aquí solo recibe el menú del sitio
+        f=R/d/'index.html';cab=L('cabecera.html').replace('{{menu}}',menu).replace('class="top"','class="top sitio"')
+        f.write_text(re.sub(r'<!--menu-->.*?<!--/menu-->',lambda _:'<!--menu-->'+cab+'<!--/menu-->',f.read_text(),flags=re.S));continue
     cuerpo='\n\n'.join(dib(L(f'secciones/{x}.html')) for x in sec)
     if d:
         cuerpo=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',cuerpo,count=1)
         if d not in('contacto','privacidad'):cuerpo+='\n\n'+dib(L('secciones/llamado.html'))
     titulo=t if not d else f'{t} · Pablo José Ulloa Farías, abogado laboral'
-    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+(['portada.js'] if not d else [])+['sitio.js']
+    js=[x for x,c in (('fallos.js',d in('','fallos')),('causas.js',d=='precedentes'),('documentos.js',d=='documentos')) if c]+['sitio.js']
     e=html.escape
     cinta=f'\n<div class="cinta" style="--c:url(/img/cinta-{d}.webp)" aria-hidden="true"></div>' if d else ''
     pag=f'''<!DOCTYPE html>
