@@ -295,8 +295,9 @@ h2{font-size:clamp(26px,3vw,36px)}.pag h1{font-size:clamp(32px,4.2vw,50px)}
 a:not([class]):hover{text-underline-offset:4px}
 /* Portada: la pintura quieta, de borde a borde, y debajo el servicio */
 .hero{padding-block:0 20px!important}.hero .wrap.texto{display:block}
-.franja{position:relative;margin:0 calc(50% - 50vw)}.obras{position:relative;overflow:hidden;height:min(100vw*884/1920,max(260px,42svh));background:#1d2550}
-.obras img{display:block;width:100%;height:100%;object-fit:cover}.obras .noche{object-position:50% 7%}.obras .ciudad{object-position:50% 4%}
+.franja{position:relative;margin:0 calc(50% - 50vw)}.obras{--h:min(100vw*884/1920,max(300px,54svh));height:var(--h);background:url(/img/obra-telon.webp) 50%/auto 100%}
+.obras img{display:block;height:100%;width:auto;aspect-ratio:1920/884;margin-inline:auto}
+@media(min-aspect-ratio:1.2){.obras img{-webkit-mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}}
 .franja figcaption{position:absolute;inset:auto max(4vw,14px) 14px auto;display:flex;align-items:center;gap:2px 12px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.93);font-size:15px;color:var(--ink)}
 .ini{margin:clamp(16px,2vw,26px) 0 clamp(18px,2vw,26px)}.ini-t{display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero h1{font-size:clamp(29px,3vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;max-width:26em;color:var(--ink);text-wrap:balance}
@@ -369,7 +370,7 @@ textarea{min-height:140px}
 .priv-t{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,48px)}.priv-t>*{max-width:74ch}.priv-t h3{font-size:22px;margin:30px 0 6px}.priv-t h3:first-child{margin-top:0}.priv-t p{margin:0 0 10px}.priv-t dl{margin:0}.priv-t dt{font-weight:700;margin-top:14px}.priv-t dd{margin:2px 0 0}.priv-t a{color:#842c48}.priv-t li{margin:8px 0}
 @media(max-width:760px){.priv-r{grid-template-columns:1fr}}
 
-@media(max-width:760px){.obras{height:calc(100vw*884/1920)}.obras .ciudad{object-position:50% 30%}.franja figcaption{position:static;justify-content:space-between;min-height:34px;padding:0 max(5vw,16px);background:none;color:var(--soft)}.ini{margin-top:8px}.ini-t{align-items:stretch;text-align:start}.hero h1,.hero p{text-wrap:wrap}}
+@media(max-width:760px){.obras{height:calc(100vw*884/1920)}.franja figcaption{position:static;justify-content:space-between;min-height:34px;padding:0 max(5vw,16px);background:none;color:var(--soft)}.ini{margin-top:8px}.ini-t{align-items:stretch;text-align:start}.hero h1,.hero p{text-wrap:wrap}}
 /* Encabezado y menú: lo usan todas las páginas y también la calculadora (menu.css) */
 .top{position:sticky;top:0;z-index:5}.top *{box-sizing:border-box}.top .wrap{display:flex;flex-wrap:wrap;align-items:center;margin-inline:auto}
 .brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;margin-inline-end:auto}.brand .mark{flex:none}.brand .wm{display:block;padding-inline-start:14px;border-inline-start:1px solid}
