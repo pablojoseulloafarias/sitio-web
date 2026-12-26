@@ -10,7 +10,7 @@ h2{font-size:clamp(26px,3vw,36px)}.pag h1{font-size:clamp(32px,4.2vw,50px)}
 a:not([class]):hover{text-underline-offset:4px}
 /* Portada: la pintura quieta, de borde a borde, y debajo el servicio */
 .hero{padding-block:0 20px!important}.hero .wrap.texto{display:block}
-.franja{position:relative;margin:0 calc(50% - 50vw)}.obras{--h:min(100vw*884/1920,max(300px,54svh));height:var(--h);background:url(/img/obra-telon.webp) 50%/auto 100%}
+.franja{position:relative;margin:0 calc(50% - 50vw)}.obras{--h:min(100vw*884/1920,max(170px,27svh));height:var(--h);background:url(/img/obra-telon.webp) 50%/auto 100%}
 .obras img{display:block;height:100%;width:auto;aspect-ratio:1920/884;margin-inline:auto}
 @media(min-aspect-ratio:1.2){.obras img{-webkit-mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}}
 .franja figcaption{position:absolute;inset:auto max(4vw,14px) 14px auto;display:flex;align-items:center;gap:2px 12px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.93);font-size:15px;color:var(--ink)}
