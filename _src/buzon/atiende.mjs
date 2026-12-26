@@ -23,7 +23,14 @@ export async function atiende(r,{S,ip,alta=ALTA}){
     if(M==='DELETE'){await S.delete('caso/'+a);await S.delete('visto/'+a);return res(200,{ok:1})}
     const o=await cuerpo(r);if(!Number.isSafeInteger(o.n)||!caja(o,6000))return res(400,{e:'datos'});const c=await S.get('caso/'+a,{type:'json'});if(c&&c.n>=o.n)return res(409,{e:'antiguo'});await S.setJSON('caso/'+a,{n:o.n,iv:o.iv,ct:o.ct});return res(200,{ok:1})}
    return res(405,{e:'metodo'},LIBRE)}
+  // Conteo de toques en WhatsApp, teléfono y correo: solo suma. No guarda la conexión ni nada de la persona.
+  if(zona==='clic'){if(M!=='POST')return res(405,{e:'metodo'});if(r.headers.get('origin')!==u.origin)return res(403,{e:'no'});
+   const o=await cuerpo(r);if(!['whatsapp','telefono','correo'].includes(o.q)||!/^\/[a-z0-9\/.-]{0,60}$/.test(o.p||'')||!/^[a-z0-9-]{1,40}$/.test(o.o||''))return res(400,{e:'datos'});
+   const d=new Date().toLocaleDateString('en-CA',{timeZone:'America/Santiago'}),k='clics/'+d.slice(0,7),c=[d,o.q,o.p,o.o].join('|');
+   for(let i=0;i<4;i++){const w=await S.getWithMetadata(k,{type:'json'}),m=w?.data||{};if(!m[c]&&Object.keys(m).length>=3000)return res(204);if(m[c]>=5000)return res(204);m[c]=(m[c]||0)+1;if((await S.setJSON(k,m,w?{onlyIfMatch:w.etag}:{onlyIfNew:true})).modified)break}
+   return res(204)}
   if(zona==='panel'){
+   if(M==='POST'&&a==='clics'){await dueno(r,S,ip);const h=new Date(),L=[0,1,2].map(i=>new Date(Date.UTC(h.getUTCFullYear(),h.getUTCMonth()-i,1)).toISOString().slice(0,7));return res(200,Object.assign({},...await Promise.all(L.map(async x=>await S.get('clics/'+x,{type:'json'})||{}))))}
    if(M==='GET'&&!a){const p=await S.get('panel',{type:'json'});return res(200,p?{alta:false,sal:p.sal,salR:p.salR}:{alta:true})}
    if(M==='POST'&&a==='alta'){await freno(S,ip);const o=await cuerpo(r);if(!igual(await hex(String(o.ficha||'')),alta)){await falla(S,ip);return res(403,{e:'enlace'})}
     if(!txt(o.sal,60)||!txt(o.salR,60)||!txt(o.auth,90)||!txt(o.authR,90)||!caja(o.wP,200)||!caja(o.wR,200)||!caja(o.datos,1000))return res(400,{e:'datos'});
