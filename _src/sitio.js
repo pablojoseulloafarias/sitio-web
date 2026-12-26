@@ -2,8 +2,8 @@
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=/*DIBUJOS*/{};
 const svcs={p:[
- {i:'despido',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar']},
- {i:'escudo',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar']},
+ {i:'despido',t:'Despidos',d:'Revisión de la carta de despido y demanda si la causal es injustificada, indebida o improcedente.',l:['Indemnizaciones y recargos','Nulidad del despido por cotizaciones impagas','Revisión del finiquito antes de firmar'],u:'/despido/',v:'Me despidieron, ¿qué hago?'},
+ {i:'escudo',t:'Tutela de derechos',d:'Cuando el empleador vulnera tu dignidad, honra, privacidad o te discrimina, o te represalia por reclamar.',l:['Acoso laboral y sexual (Ley Karin)','Discriminación','Represalias por denunciar'],u:'/ley-karin/',v:'Cómo funciona la Ley Karin'},
  {i:'deuda',t:'Cobro de prestaciones',d:'Remuneraciones, horas extra, feriado o cotizaciones que no te pagaron.',l:['Horas extraordinarias','Feriado proporcional','Cotizaciones previsionales']}],
 s:[
  {i:'negociacion',t:'Negociación colectiva',d:'Acompañamiento completo: proyecto de contrato, respuesta del empleador, mediación y huelga.',l:['Estrategia y cálculo de costos','Servicios mínimos','Mediación ante la Inspección']},
@@ -23,6 +23,11 @@ if($('ft')){const o={empresa:'Empresa',sindicato:'Sindicato'}[new URLSearchParam
 {const b=$('menu'),n=$('nav');b.addEventListener('click',()=>{const a=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',a);n.classList.toggle('on',a);b.textContent=a?'Cerrar':'Menú'});
  const m=$('mas'),g=$('masg'),ab=x=>{m.setAttribute('aria-expanded',x);g.classList.toggle('on',x)};m.addEventListener('click',()=>ab(m.getAttribute('aria-expanded')!=='true'));
  document.addEventListener('click',e=>{if(!e.target.closest('.nav-g'))ab(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on')){ab(false);m.focus()}})}
+// Conteo anónimo: qué botón de contacto se tocó, en qué página y desde qué tipo de sitio se llegó. Sin cookies ni datos de la persona.
+{let o='';try{o=sessionStorage.getItem('origen')||''}catch{}
+ if(!o){const q=new URLSearchParams(location.search),h=(document.referrer.match(/^https?:\/\/([^/]+)/)||[])[1]||'',c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);
+  o=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||q.get('utm_medium')==='cpc'?'anuncio'+(c?'-'+c:''):/(^|\.)google\./.test(h)?'google':/instagram|facebook|linkedin|tiktok|youtube|lnkd/.test(h)?'redes':!h||h===location.host?'directo':'otro-sitio';try{sessionStorage.setItem('origen',o)}catch{}}
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||navigator.globalPrivacyControl)return;const t=a.href.includes('wa.me/')?'whatsapp':a.href.startsWith('tel:')?'telefono':a.href.startsWith('mailto:')?'correo':'';if(t&&navigator.sendBeacon)navigator.sendBeacon('/api/clic',JSON.stringify({q:t,p:location.pathname.replace(/index\.html$/,'').slice(0,60),o}))},true)}
 // Enlaces antiguos (pabloulloa.cl/#causas) llevan a la página nueva
 if(location.pathname==='/'){const v={ayuda:'como-ayudo',fallos:'fallos',causas:'precedentes',terreno:'publicaciones/#medios',medios:'publicaciones/#medios',publicaciones:'publicaciones',plazos:'plazos',sobre:'sobre-mi',trayectoria:'sobre-mi',contacto:'contacto'};const ir=()=>{const d=v[location.hash.slice(1)];if(d)location.replace('/'+d+(d.includes('#')?'':'/'))};ir();addEventListener('hashchange',ir)}
 // Portada: ver la obra completa

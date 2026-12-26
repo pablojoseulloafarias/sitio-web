@@ -17,7 +17,7 @@ G=Image.fromarray(C);G.resize((1800,round(1800*H/W)),Image.LANCZOS).save('img/ob
 R=C[round(114*Z):round(448*Z),round(204*Z):round(1171*Z),:3].copy();a,b=round(709*Z)-round(204*Z),round(712*Z)-round(204*Z);R=np.delete(R,np.s_[a:b],1);R[:,a-1:a+1]=(R[:,a-1:a+1]*.6).astype(np.uint8)
 T=Image.fromarray(R);T.save('img/obra-franja.webp',quality=82,method=6);T.resize((1100,round(1100*T.height/T.width)),Image.LANCZOS).save('img/obra-franja-1100.webp',quality=82,method=6);print('franja',T.size)
 # un detalle distinto para cada seccion (posicion de 0 arriba a 1 abajo)
-D={'como-ayudo':.05,'compliance-laboral':.16,'orientacion':.1,'plazos':.62,'documentos':.8,'precedentes':.45,'fallos':.5,'publicaciones':.28,'sobre-mi':.7,'contacto':.02,'privacidad':.9}
+D={'como-ayudo':.05,'compliance-laboral':.16,'despido':.4,'ley-karin':.2,'orientacion':.1,'plazos':.62,'documentos':.8,'precedentes':.45,'fallos':.5,'publicaciones':.28,'sobre-mi':.7,'contacto':.02,'privacidad':.9}
 a=round(T.width*100/1920)
 for k,v in D.items():
     o=round((T.height-a)*v);T.crop((0,o,T.width,o+a)).resize((1920,100),Image.LANCZOS).save(f'img/cinta-{k}.webp',quality=80,method=6)

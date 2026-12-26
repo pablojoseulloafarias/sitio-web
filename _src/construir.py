@@ -10,6 +10,8 @@ P=[
 ('',None,MARCA,'Pablo José Ulloa Farías, abogado laboral en Concepción. Asesoría a trabajadores, sindicatos y empresas: despidos, Ley Karin, negociación colectiva y cumplimiento laboral. Más de 10 años, 600 causas laborales y 1.200 clientes atendidos.',['inicio','opiniones','portada-accesos']),
 ('como-ayudo','Cómo ayudo','Cómo te puedo ayudar','Asesoría laboral para trabajadores, sindicatos y empresas: despidos, tutela de derechos, negociación colectiva, Ley Karin y compliance laboral.',['ayuda']),
 ('compliance-laboral',None,'Compliance laboral para empresas y MIPYMES','Compliance laboral para empresas y MIPYMES en Chile: diagnóstico, contratos, jornada, reglamento interno, Ley Karin y qué hacer ante una fiscalización.',['compliance']),
+('despido',None,'Abogado por despido injustificado en Concepción','¿Te despidieron? Tienes 60 días hábiles para demandar. Reviso tu carta, tu finiquito y tus indemnizaciones. Primera consulta gratuita.',['despido']),
+('ley-karin',None,'Ley Karin: abogado por acoso laboral en Concepción','Acoso laboral, acoso sexual o violencia en el trabajo: cómo denunciar, qué plazos hay y cómo protegerte. Primera consulta gratuita.',['ley-karin']),
 ('orientacion','Calculadora',None,None,None),
 ('plazos','Plazos','Plazos para demandar','Plazos generales del Código del Trabajo para reclamar un despido, una vulneración de derechos o prestaciones adeudadas.',['plazos']),
 ('documentos','Documentos','Documentos laborales','Código del Trabajo, leyes, dictámenes de la Dirección del Trabajo, Contraloría y SUSESO, poderes, declaraciones y formularios laborales para descargar.',['documentos']),
@@ -34,7 +36,7 @@ MAS=('precedentes','fallos','publicaciones')
 v=lambda f:f'/{f}?v='+hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for d,m,t,desc,sec in P:
     url=f'{U}/{d}/' if d else U+'/'
-    act=d if d!='compliance-laboral' else 'como-ayudo'
+    act=d if d not in('compliance-laboral','despido','ley-karin') else 'como-ayudo'
     enl=lambda q:''.join(f'<a href="/{a}/"'+(' aria-current="page"' if a==act else '')+f'>{b}</a>' for a,b,*_ in P if b and q(a))
     todos=enl(lambda a:True)
     menu=enl(lambda a:a not in MAS and a!='contacto')+f'<div class="nav-g"><button type="button" id="mas" aria-expanded="false" aria-controls="masg"{" class=act" if act in MAS else ""}>Fallos y columnas</button><div id="masg">{enl(lambda a:a in MAS)}</div></div>'+enl(lambda a:a=='contacto')

@@ -89,3 +89,7 @@ textarea{min-height:140px}
 @media(max-width:760px){.priv-r{grid-template-columns:1fr}}
 
 @media(max-width:760px){.obras{height:calc(100vw/2.915)}.franja figcaption{position:static;justify-content:space-between;min-height:34px;padding:0 max(5vw,16px);border-radius:0;background:none;color:var(--soft);font-size:14px}.ini{margin-top:8px}.ini-t{align-items:stretch;text-align:start}.hero h1,.hero p{text-wrap:wrap}}
+
+/* Páginas para quien llega desde un anuncio */
+.cap .lead{max-width:62ch}.cap .nota-g{margin-bottom:10px}.cap .dl{margin:14px 0 8px}.cap .tam>div>b{font-size:22px}.cap .pym{margin-top:20px}.cap .pym a{height:auto}
+.cap .wrap>h2{margin-top:34px}.cap .pas li::before{background:var(--col)}
