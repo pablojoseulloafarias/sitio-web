@@ -1,0 +1,22 @@
+/* Encabezado y menú: lo usan todas las páginas y también la calculadora (menu.css) */
+.top{position:sticky;top:0;z-index:5}.top *{box-sizing:border-box}.top .wrap{display:flex;flex-wrap:wrap;align-items:center;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;margin-inline-end:auto}.brand .mark{flex:none}.brand .wm{display:block;padding-inline-start:14px;border-inline-start:1px solid}
+.brand small{display:block;font:500 10px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--soft);margin-top:8px}
+.nav{display:flex;flex-wrap:wrap}.nav a{text-decoration:none}#menu{display:none;padding:0 16px;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:600;background:none;cursor:pointer}
+.top{background:#fff;color:var(--col);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1160px;padding:12px 0;gap:4px 16px}
+@media(max-width:1240px){.top .wrap{padding-inline:max(4vw,16px)}}
+.brand .mark{width:42px;height:42px}.brand .wm{font:600 18px/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;border-color:var(--i2)}.brand small{letter-spacing:.11em}@media(min-width:1081px){.brand .wm{white-space:nowrap}.brand{gap:10px}.brand .wm{padding-inline-start:10px}}
+.nav{align-items:center;gap:2px}.nav a,#mas{font:600 16px/1.2 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);padding:13px 11px;border:0;border-radius:12px;background:none;cursor:pointer}
+.nav a:hover,#mas:hover{background:var(--i3)}.nav a[aria-current=page],#mas.act{background:var(--i3);color:var(--col);font-weight:700;border-radius:12px;box-shadow:none}
+.nav a[href="/contacto/"],.nav a[href="/contacto/"][aria-current=page]{background:var(--col);color:#fff;padding-inline:18px;margin-inline-start:6px}.nav a[href="/contacto/"]:hover{filter:brightness(1.12)}
+.nav-g{position:relative}#mas::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#masg{position:absolute;inset:calc(100% + 8px) 0 auto auto;min-width:220px;display:none;padding:8px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px -16px rgba(44,49,61,.45)}#masg.on{display:grid}
+#menu{min-height:48px;border:2px solid var(--line);border-radius:14px;color:var(--ink);font-size:16px}
+@media(min-width:1081px){.top .wrap{flex-wrap:nowrap}.nav{flex-wrap:nowrap;white-space:nowrap}}
+@media(max-width:1200px) and (min-width:1081px){.brand small{display:none}.nav a,#mas{padding-inline:9px;font-size:15px}.brand .wm{font-size:16px;letter-spacing:.04em}}
+@media(max-width:1080px){.top{position:sticky}.brand{flex:1 1 0}#menu{display:block}.nav{display:none;width:100%}
+.nav.on{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 6px;max-height:calc(100svh - 80px);overflow:auto}.nav-g,#masg,#masg.on{display:contents}#mas{display:none}
+.nav a{display:flex;align-items:center;min-height:54px;padding:8px 14px;background:var(--bg);border-radius:14px;font-size:17px}.nav a[href="/contacto/"]{grid-column:1/-1;justify-content:center;margin:0}}
+@media(max-width:480px){.brand{gap:10px}.brand .mark{width:36px;height:36px}.brand .wm{font-size:16px;letter-spacing:.05em;padding-inline-start:10px}}
+@media(max-width:480px){.brand small{font-size:9px;letter-spacing:.04em;margin-top:5px;white-space:nowrap}}

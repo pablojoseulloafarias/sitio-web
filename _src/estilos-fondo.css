@@ -17,8 +17,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media print{body::before,.cinta{display:none}}
 /* Franja con un detalle del cuadro, distinto en cada seccion */
 .cinta{position:relative;height:clamp(38px,4vw,68px);overflow:hidden;background:#1d2550}
-.cinta::before{content:"";position:absolute;inset:0 -12% 0 0;background:var(--c) 0 50%/cover;animation:cinta 80s ease-in-out infinite alternate}
-@keyframes cinta{to{transform:translateX(-10.7%)}}
-@media(prefers-reduced-motion:reduce){.cinta::before{animation:none}}
+.cinta::before{content:"";position:absolute;inset:0;background:var(--c) 0 50%/cover}
 .dib{display:block;width:100%;height:100%}.dib .a{fill:var(--i1)}.dib .m{fill:var(--i2)}.dib .w{fill:#fff;max-width:none;margin:0;padding:0}.dib .g{fill:#d79b77}.dib .h{fill:#3a2a26}.dib :is(.k,.n,.z,.t,.r){fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dib .k{stroke:#2b1d1a}.dib .n{stroke:#fff}.dib .z{stroke:var(--i1);stroke-width:4}.dib .t{stroke:var(--i1);opacity:.75}.dib .r{stroke:var(--i1)}
 .ico{display:block;flex:none;width:68px;height:68px;padding:9px;border-radius:20px;background:var(--i3)}
